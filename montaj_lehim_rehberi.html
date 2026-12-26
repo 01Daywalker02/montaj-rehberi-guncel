@@ -65,7 +65,7 @@ main{max-width:1080px} .bolum{display:grid;gap:12px;margin-bottom:26px;justify-i
 .k-uc{fill:#c9ced6} .k-uc-bitti{fill:#e6e9ec} .k-delik{fill:#12261b}
 .k-ad{fill:#e8f3ec;text-anchor:middle;font-family:var(--tek);font-weight:700;paint-order:stroke;stroke:#0b2a18;stroke-width:.25} .k-ad-bitti{fill:#b9f5cf}
 .k-bakir{stroke:#c98a4b;stroke-width:1.9;stroke-linecap:round} .k-bosluk{stroke:#12261b;stroke-width:.85;stroke-linecap:round}
-.k-numara{fill:#fff;text-anchor:middle;font-family:var(--tek);font-weight:700;paint-order:stroke;stroke:#0b2a18;stroke-width:.5}
+.k-serit{fill:#12261b} .k-numara{fill:#cfe0d6;text-anchor:middle;font-family:var(--yazi);font-weight:650} .k-numara-hedef{fill:#ffd84d;font-weight:800}
 .k-tel{stroke:#9fd0ff;stroke-width:.55;stroke-linecap:round;opacity:.75} .k-tel-sirada{stroke:#ffd84d;stroke-width:1;stroke-linecap:round}
 .k-halka{fill:none;stroke:#ffd84d;stroke-dasharray:1.6 1;animation:yanson 1.4s ease-in-out infinite} @keyframes yanson{50%{opacity:.35}}
 .k-aktif{fill:#ffd84d99;stroke:#ffd84d;stroke-width:.3} .k-aktif-golge{fill:none;stroke:#ffd84d;stroke-width:.3;stroke-dasharray:.8 .8}
@@ -74,6 +74,7 @@ main{max-width:1080px} .bolum{display:grid;gap:12px;margin-bottom:26px;justify-i
 .k-aktif-ad{fill:#ffd84d;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.5}
 .k-olcum{fill:#35a7ff55;stroke:#7cc6ff} .k-olcum-2{fill:#ff8a3d55;stroke:#ffb37c} .k-olcum-siyah{fill:#000c;stroke:#fff} .k-olcum-kirmizi{fill:#ff3b3066;stroke:#ff3b30} .f-olcum-siyah{fill:#000a;stroke:#fff} .f-olcum-kirmizi{fill:#ff3b3055;stroke:#ff3b30}
 .k-olcum-yazi{fill:#fff;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.6}
+.tel-uclari{display:grid;gap:8px;font-size:19px} .tel-uclari li{display:flex;gap:10px;align-items:baseline} .tel-uclari i{width:16px;height:16px;border-radius:50%;flex:none;align-self:center;border:4px solid #2b8fd6} .tel-uclari li+li i{border-color:#e07a2f} .tel-uclari span{color:var(--soluk)}
 .yon .kutu-baslik{color:var(--hata)}
 .sinama{border:1.5px solid var(--cizgi);background:var(--yuzey);padding:10px 14px;border-radius:3px;max-width:72ch;display:grid;gap:8px} .sinama summary{cursor:pointer;font-weight:650;color:var(--vurgu)} .sinama p{margin-top:8px}
 .kart-resim.foto{background:#000;padding:0} .bolum>.kart-resim{width:100%;max-width:760px} .foto-cizim.sec{cursor:crosshair} .foto-izgara{display:grid;grid-template-columns:minmax(160px,300px) minmax(0,1fr);gap:14px;width:100%;align-items:start} @media (max-width:680px){.foto-izgara{grid-template-columns:1fr}}
@@ -17150,8 +17151,8 @@ const M = {
   asama_neden_delikli: ['Alçak parçalar önce, yüksekler sonda: kart lehim için ters çevrildiğinde alçak parça yerinde kalır, yüksek parça ötekilerin yolunu kapatmaz.', 'Low parts first, tall ones last: when the board is turned over for soldering a low part stays in place, and a tall part does not block the others.', 'القطع المنخفضة أولًا والعالية آخرًا: عند قلب اللوحة للحام تبقى القطعة المنخفضة في مكانها، ولا تسدّ القطعة العالية طريق غيرها.'],
   asama_kaynak: ['Dayanak: Digi-Key kart dizme rehberi. Kart dosyasında parça yüksekliği yazmadığı için sıra parçanın türüne göre kurulur.', 'Basis: the Digi-Key board population guide. The board file holds no part heights, so the order follows the kind of part.', 'المرجع: دليل Digi-Key لتركيب اللوحات. ملف اللوحة لا يحوي ارتفاع القطع، لذا يُبنى الترتيب على نوع القطعة.'],
   asama_basla: ['Bu bölüme başla', 'Start this section', 'ابدأ هذا القسم'],
-  gorunum_takma: ['Parçanın takıldığı yüz', 'Side where the part goes', 'الوجه الذي تُركَّب عليه القطعة'],
-  gorunum_lehim: ['Lehim yüzü (kart ters çevrilmiş)', 'Soldering side (board turned over)', 'وجه اللحام (اللوحة مقلوبة)'],
+  gorunum_takma: ['Parça yüzü', 'Part side', 'وجه القطع'],
+  gorunum_lehim: ['Lehim yüzü', 'Soldering side', 'وجه اللحام'],
   gorunum_yakin: ['Yakından göster', 'Show close up', 'أظهر عن قرب'],
   gorunum_butun: ['Bütün kartı göster', 'Show the whole board', 'أظهر اللوحة كاملة'],
   alt_yuz_not: ['Bu çizim kartın alt yüzüdür; kartı sağdan sola çevirdiğinizde gördüğünüz gibi çizildi.', 'This drawing is the bottom side of the board, drawn as you see it after turning the board over from right to left.', 'هذا الرسم للوجه السفلي من اللوحة، مرسوم كما تراه بعد قلب اللوحة من اليمين إلى اليسار.'],
@@ -17270,10 +17271,10 @@ const M = {
   tel_kaynak: ['Dayanak: Digi-Key plaket ipuçları (yalıtkan tek damarlı tel, yakın bağlantıda parça bacağı). Tel boyları iki deliğin uzaklığından hesaplanır ve pay içerir.', 'Basis: Digi-Key perfboard tips (insulated single-core wire, part legs for close connections). Wire lengths are calculated from the distance between the two holes and include some slack.', 'المرجع: نصائح Digi-Key للوحات المثقبة (سلك مفرد معزول، وأرجل القطع للتوصيلات القريبة). تُحسب أطوال الأسلاك من المسافة بين الثقبين وفيها زيادة.'],
   tel_adim: ['Bağlantı {n}', 'Connection {n}', 'التوصيلة {n}'],
   tel_no: ['Bağlantı {n} / {t}', 'Connection {n} of {t}', 'التوصيلة {n} من {t}'],
-  tel_uclar: ['Şu iki noktayı birleştirin: {a} ile {b}.', 'Join these two points: {a} and {b}.', 'صِل هاتين النقطتين: {a} و{b}.'],
+  tel_uclar: ['Bu iki noktayı birleştirin:', 'Join these two points:', 'صِل هاتين النقطتين:'],
   tel_kes: ['Yaklaşık {cm} cm tel kesin ve iki ucunu 3 mm soyun.', 'Cut about {cm} cm of wire and strip 3 mm at both ends.', 'اقطع نحو {cm} cm من السلك وانزع 3 mm من طرفيه.'],
-  tel_ilk: ['Bir ucunu {uc} üstündeki lehime değdirin, lehimi havyayla eritin, tel içine girince havyayı çekin.', 'Touch one end to the joint of {uc}, melt the joint with the iron and take the iron away once the wire has sunk in.', 'ألمِس بأحد الطرفين لحام {uc}، وأذِب اللحام بالكاوية، وأبعِدها حين يدخل السلك فيه.'],
-  tel_ikinci: ['Öbür ucunu aynı biçimde {uc} üstüne lehimleyin.', 'Solder the other end to {uc} in the same way.', 'الحم الطرف الآخر على {uc} بالطريقة نفسها.'],
+  tel_ilk: ['Bir ucunu mavi halkalı noktaya ({uc}) götürün. Oradaki lehimi havyayla eritin; tel içine girince havyayı çekin.', 'Take one end to the point with the blue ring ({uc}). Melt the joint there with the iron; once the wire has sunk in, take the iron away.', 'خذ أحد الطرفين إلى النقطة ذات الحلقة الزرقاء ({uc}). أذِب اللحام هناك بالكاوية؛ وحين يدخل السلك فيه أبعِد الكاوية.'],
+  tel_ikinci: ['Öbür ucunu aynı biçimde turuncu halkalı noktaya ({uc}) lehimleyin.', 'Solder the other end to the point with the orange ring ({uc}) in the same way.', 'الحم الطرف الآخر بالطريقة نفسها على النقطة ذات الحلقة البرتقالية ({uc}).'],
   tel_komsu: ['Bu iki delik yan yana: ayrı tel gerekmez. Kestiğiniz bir bacak parçasını iki lehimin arasına yatırıp iki uçtan lehimleyin.', 'These two holes are side by side: no separate wire is needed. Lay a cut-off piece of leg between the two joints and solder it at both ends.', 'هذان الثقبان متجاوران: لا حاجة إلى سلك منفصل. ضع قطعة رِجل مقصوصة بين اللحامين والحمها من الطرفين.'],
   tel_bak: ['Hafifçe çekin: oynamamalı. Lehim yandaki deliğe taşmamış olmalı.', 'Pull it gently: it must not move. The solder must not have run onto the hole next to it.', 'اسحبها برفق: يجب ألا تتحرك. ويجب ألا يكون اللحام قد امتد إلى الثقب المجاور.'],
   tel_sonraki: ['Bağladım, sonraki adım', 'Connected, next step', 'وصلتها، الخطوة التالية'],
@@ -17860,7 +17861,11 @@ function kartCiz(kart, parcalar, s = {}) {
     const ax = Math.min(...xs) - pay, ay = Math.min(...ys) - pay, bx = Math.max(...xs) + pay, by = Math.max(...ys) + pay;
     g = { x: ax, y: ay, w: Math.max(bx - ax, 24), h: Math.max(by - ay, 18) };
   }
-  const olcek = Math.max(g.w, g.h) / 100;   // yazı ve çizgi kalınlığı görünen alana göre
+  const pl = kart.plaket ?? null;
+  let olcek = Math.max(g.w, g.h) / 100;   // yazı ve çizgi kalınlığı görünen alana göre
+  // Plakette sütun ve satır numaraları deliklerin üstüne değil, solda ve üstte ayrı bir şeride yazılır
+  const numaraBoyu = olcek * 4, serit = pl ? numaraBoyu * 1.7 : 0, ic = g;
+  if (pl) { g = { x: g.x - serit, y: g.y - serit, w: g.w + serit, h: g.h + serit }; olcek = Math.max(g.w, g.h) / 100; }
   const c = [];
   c.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s2(g.x)} ${s2(g.y)} ${s2(g.w)} ${s2(g.h)}" class="kart-cizim" role="img" aria-label="${kacir(s.baslik ?? '')}">`);
   // Kart gövdesi
@@ -17869,16 +17874,19 @@ function kartCiz(kart, parcalar, s = {}) {
     c.push(`<path class="k-kenar" d="${kart.kenar.map(([a, b, cc, d]) => `M${s2(X(a))} ${s2(b)}L${s2(X(cc))} ${s2(d)}`).join('')}"/>`);
   } else c.push(`<rect x="${s2(sn.x1)}" y="${s2(sn.y1)}" width="${s2(sn.x2 - sn.x1)}" height="${s2(sn.y2 - sn.y1)}" class="k-govde-zemin k-kenar"/>`);
   // Delikli plaket: bütün delikler ve kenarda sütun / satır numaraları (numaralar parça yüzünde sol üstten sayılır)
-  const pl = kart.plaket ?? null;
   if (pl) {
     const a = pl.aralik, bitis = s2(pl.sutun * a + 0.2);   // pay: son deliğin noktası yuvarlamada kaybolmasın
     for (let j = 1; j <= pl.satir; j++) for (const k of ['k-bakir', 'k-bosluk']) c.push(`<line x1="${s2(a)}" y1="${s2(j * a)}" x2="${bitis}" y2="${s2(j * a)}" class="${k}" stroke-dasharray="0 ${a}"/>`);
   }
   const numaralar = () => {
-    const a = pl.aralik, boy = Math.max(olcek * 2.6, 1.1), adim = g.w > 45 * a ? 5 : g.w > 20 * a ? 2 : 1;
-    const ux = Math.max(g.x, sn.x1) + boy * 0.9, uy = Math.max(g.y, sn.y1) + boy;
-    for (let i = 1; i <= pl.sutun; i++) if (i === 1 || i % adim === 0) { const x = X(i * a); if (x > ux + boy && x < g.x + g.w) c.push(`<text x="${s2(x)}" y="${s2(uy)}" font-size="${s2(boy)}" class="k-numara">${i}</text>`); }
-    for (let j = 1; j <= pl.satir; j++) if (j === 1 || j % adim === 0) { const y = j * a; if (y > uy + boy * 0.4 && y < g.y + g.h) c.push(`<text x="${s2(ux)}" y="${s2(y + boy * 0.35)}" font-size="${s2(boy)}" class="k-numara">${j}</text>`); }
+    const a = pl.aralik, adim = ic.w > 16 * a ? 5 : 1, hedef = [...(aktif?.uclar ?? []), ...(s.noktalar ?? [])];
+    const vurgu = { x: new Set(hedef.map((u) => Math.round(u.x / a))), y: new Set(hedef.map((u) => Math.round(u.y / a))) };
+    c.push(`<path d="M${s2(g.x)} ${s2(g.y)}H${s2(g.x + g.w)}V${s2(ic.y)}H${s2(ic.x)}V${s2(g.y + g.h)}H${s2(g.x)}Z" class="k-serit"/>`);
+    // Aralıklı yazılan numara, vurgulanan numaraya yapışacaksa atlanır
+    const yaz = (n, adet, kume) => kume.has(n) || ((n === 1 || n % adim === 0 || n === adet) && (adim === 1 || ![...kume].some((v) => Math.abs(v - n) < 3)));
+    const ekle = (x, y, n, on) => c.push(`<text x="${s2(x)}" y="${s2(y + numaraBoyu * 0.35)}" font-size="${s2(numaraBoyu)}" class="k-numara${on ? ' k-numara-hedef' : ''}">${n}</text>`);
+    for (let i = 1; i <= pl.sutun; i++) { const x = X(i * a); if (x > ic.x && x < ic.x + ic.w && yaz(i, pl.sutun, vurgu.x)) ekle(x, g.y + serit / 2, i, vurgu.x.has(i)); }
+    for (let j = 1; j <= pl.satir; j++) { const y = j * a; if (y > ic.y && y < ic.y + ic.h && yaz(j, pl.satir, vurgu.y)) ekle(g.x + serit / 2, y, j, vurgu.y.has(j)); }
   };
   const ucCiz = (u, sinif) => {
     const r = Math.max(0.5, Math.min(u.en || 1, u.boy || 1) / 2);
@@ -17916,10 +17924,11 @@ function kartCiz(kart, parcalar, s = {}) {
   for (const w of s.teller ?? []) c.push(`<line x1="${s2(X(w.a.x))}" y1="${s2(w.a.y)}" x2="${s2(X(w.b.x))}" y2="${s2(w.b.y)}" class="${w.sirada ? 'k-tel-sirada' : 'k-tel'}"/>`);
   if (pl) numaralar();
   // Ölçüm noktaları
-  (s.noktalar ?? []).forEach((n, i) => {
+  (s.noktalar ?? []).forEach((n, i, hepsi) => {
+    const altta = hepsi.length === 2 && (n.y > hepsi[1 - i].y + 0.01 || (Math.abs(n.y - hepsi[1 - i].y) <= 0.01 && i === 1));   // iki ad birbirini ve teli örtmesin
     const r = Math.max(olcek * 2.4, 1.3);
     c.push(`<circle cx="${s2(X(n.x))}" cy="${s2(n.y)}" r="${s2(r)}" class="k-olcum${n.renk ? ` k-olcum-${n.renk}` : i ? ' k-olcum-2' : ''}" stroke-width="${s2(Math.max(olcek * 0.8, 0.3))}"/>`);
-    c.push(`<text x="${s2(X(n.x))}" y="${s2(n.y - r - olcek)}" font-size="${s2(Math.max(olcek * 3.4, 1.5))}" class="k-olcum-yazi">${kacir(n.etiket ?? '')}</text>`);
+    c.push(`<text x="${s2(X(n.x))}" y="${s2(altta ? n.y + r + Math.max(olcek * 3.6, 1.7) : n.y - r - olcek)}" font-size="${s2(Math.max(olcek * 3.4, 1.5))}" class="k-olcum-yazi">${kacir(n.etiket ?? '')}</text>`);
   });
   c.push('</svg>');
   return c.join('');
@@ -18250,7 +18259,7 @@ const { plaketKur } = __m["rehber/plaket.mjs"];
 const { kitapliktaBul, ucAnlami } = __m["rehber/kitaplik_bilgi.mjs"];
 const { dayanakUclari, donusumBul, enBuyukSapma, fotoCiz } = __m["rehber/foto.mjs"];
 
-const SURUM = '1.4.0';
+const SURUM = '1.4.1';
 const EN_COK_GERILIM = 30;   // V; ölçü aletleri bu değerden başlayarak tehlike uyarısı verir (Fluke kılavuzu)
 const $ = (id) => document.getElementById(id);
 function el(ad, ozellik = {}, ...cocuklar) {
@@ -18582,10 +18591,11 @@ function delikSatirlari(p) {
 }
 function telAdimiCiz(w, geri) {
   const anahtar = telAnahtari(w), ilerle = (kume, oteki) => { kume.add(anahtar); oteki.delete(anahtar); git(durum.adimNo + 1); };
+  const kisa = (u) => `${u.ref}·${u.no}`;
   const cm = String(w.kesim).replace('.', dil() === 'en' ? '.' : ',');
-  const maddeler = w.komsu ? [t('tel_komsu'), t('tel_bak')] : [t('tel_kes', { cm }), t('tel_ilk', { uc: ucAdi(w.a) }), t('tel_ikinci', { uc: ucAdi(w.b) }), t('tel_bak')];
+  const maddeler = w.komsu ? [t('tel_komsu'), t('tel_bak')] : [t('tel_kes', { cm }), t('tel_ilk', { uc: kisa(w.a) }), t('tel_ikinci', { uc: kisa(w.b) }), t('tel_bak')];
   return el('section', { class: 'bolum' }, el('p', { class: 'adim-no' }, t('tel_no', { n: w.no, t: durum.plan.teller.length })), el('h2', {}, `${t('tel_adim', { n: w.no })} · ${sadeAd(w.hat)}`),
-    el('p', { class: 'buyuk-yazi' }, t('tel_uclar', { a: ucAdi(w.a), b: ucAdi(w.b) })),
+    el('p', { class: 'buyuk-yazi' }, t('tel_uclar')), el('ul', { class: 'tel-uclari' }, [w.a, w.b].map((u) => el('li', {}, el('i'), el('strong', { class: 'kod' }, kisa(u)), el('span', {}, delikAdi(u))))),
     kartGorunumu({ cifteYuz: true, yuz: () => (durum.gorunum === 'lehim' ? 'alt' : 'ust'), cizim: () => ({ teller: [...cekilenTeller().filter((x) => x !== w), { ...w, sirada: true }], noktalar: [w.a, w.b].map((u) => ({ x: u.x, y: u.y, etiket: `${u.ref}·${u.no}` })), baslik: '' }) }),
     el('h3', {}, t('yapilacak')), el('ol', { class: 'madde' }, maddeler.map((m) => el('li', {}, m))),
     el('div', { class: 'dugmeler' }, geri, el('button', { type: 'button', class: 'dugme ana', onclick: () => ilerle(durum.bitenler, durum.gecilenler) }, t('tel_sonraki')),
@@ -18599,7 +18609,7 @@ function adimCiz() {
     const maddeler = a.asama === 5 ? ['plaket_kes', 'plaket_isaret', 'plaket_bakir', 'plaket_numara'] : ['tel_cins', 'tel_soy', 'tel_yalitkan', 'tel_yuz'];
     return [ust, el('section', { class: 'bolum' }, el('h2', {}, t(`asama_${a.asama}`)), el('ol', { class: 'madde' }, maddeler.map((m) => el('li', {}, t(m, { s: durum.kart.plaket.sutun, r: durum.kart.plaket.satir })))),
       a.asama === 5 ? el('p', {}, t('asama_neden_delikli')) : null, el('p', { class: 'ince' }, t(a.asama === 5 ? 'asama_kaynak' : 'tel_kaynak')),
-      cizim(kartCiz(durum.kart, durum.plan.parcalar, a.asama === 5 ? { yuz: 'ust' } : { yuz: 'alt', bitenler: durum.bitenler, teller: durum.plan.teller }), 'kart-resim'),
+      cizim(kartCiz(durum.kart, durum.plan.parcalar, a.asama === 5 ? { yuz: 'ust' } : { yuz: 'alt', bitenler: durum.bitenler, teller: cekilenTeller() }), 'kart-resim'),
       el('div', { class: 'dugmeler' }, geri, el('button', { type: 'button', class: 'dugme ana', onclick: () => git(durum.adimNo + 1) }, t('asama_basla'))))];
   }
   if (a.tur === 'tel') return [ust, telAdimiCiz(a.tel, geri)];
