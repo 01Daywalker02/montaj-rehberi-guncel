@@ -69,8 +69,10 @@ main{max-width:1080px} .bolum{display:grid;gap:12px;margin-bottom:26px;justify-i
 .k-uc-aktif{fill:#ffb020;stroke:#3a2a00;stroke-width:.15} .k-uc-isaretli{fill:#ff3b30;stroke:#fff;stroke-width:.2}
 .k-isaret-halka{fill:none;stroke:#ff3b30} .k-isaret-yazi{fill:#ff6a60;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.5}
 .k-aktif-ad{fill:#ffd84d;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.5}
-.k-olcum{fill:#35a7ff55;stroke:#7cc6ff} .k-olcum-2{fill:#ff8a3d55;stroke:#ffb37c} .k-olcum-yazi{fill:#fff;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.6}
+.k-olcum{fill:#35a7ff55;stroke:#7cc6ff} .k-olcum-2{fill:#ff8a3d55;stroke:#ffb37c} .k-olcum-siyah{fill:#000c;stroke:#fff} .k-olcum-kirmizi{fill:#ff3b3066;stroke:#ff3b30} .f-olcum-siyah{fill:#000a;stroke:#fff} .f-olcum-kirmizi{fill:#ff3b3055;stroke:#ff3b30}
+.k-olcum-yazi{fill:#fff;text-anchor:middle;font-weight:800;font-family:var(--tek);paint-order:stroke;stroke:#12261b;stroke-width:.6}
 .yon .kutu-baslik{color:var(--hata)}
+.sinama{border:1.5px solid var(--cizgi);background:var(--yuzey);padding:10px 14px;border-radius:3px;max-width:72ch;display:grid;gap:8px} .sinama summary{cursor:pointer;font-weight:650;color:var(--vurgu)} .sinama p{margin-top:8px}
 .kart-resim.foto{background:#000;padding:0} .bolum>.kart-resim{width:100%;max-width:760px} .foto-cizim.sec{cursor:crosshair} .foto-izgara{display:grid;grid-template-columns:minmax(160px,300px) minmax(0,1fr);gap:14px;width:100%;align-items:start} @media (max-width:680px){.foto-izgara{grid-template-columns:1fr}}
 .f-nokta{fill:#ffd84d;stroke:#000} .f-bitti{fill:#7fe0a633;stroke:#7fe0a6} .f-aktif{fill:#ffd84d33;stroke:#ffd84d;animation:yanson 1.4s ease-in-out infinite}
 .f-uc{fill:none;stroke:#ffb020} .f-uc-isaretli{fill:#ff3b3066;stroke:#ff3b30} .f-isaret-halka{fill:none;stroke:#ff3b30}
@@ -17205,10 +17207,40 @@ const M = {
   enerji_kisa: ['Elektrik vermeyin. Yan yana iki lehimin birleştiği bir köprü arayın, ters takılmış parça var mı bakın. Bulup düzeltince yeniden ölçün.', 'Do not apply power. Look for a bridge where two neighbouring joints have merged and check for a part fitted the wrong way. Fix it, then measure again.', 'لا توصل الكهرباء. ابحث عن جسر التحمت فيه وصلتان متجاورتان وتحقق من وجود قطعة معكوسة. أصلح ثم قِس من جديد.'],
   enerji_taninamadi: ['Besleme ve toprak hatları adlarından tanınamadı; bu ölçüm yapılamıyor. Elektrik vermeden önce bütün lehimlere gözle bakın: köprü ve top gibi lehim kalmasın.', 'The supply and ground lines could not be recognised from their names; this measurement cannot be made. Before applying power look over all joints by eye: leave no bridges or ball-shaped joints.', 'تعذّر تمييز خطَّي التغذية والأرضي من اسميهما؛ لا يمكن إجراء هذا القياس. قبل توصيل الكهرباء افحص كل اللحامات بالعين: لا تترك جسورًا ولا لحامًا كالكرة.'],
   enerji_yon: ['Son kez bakın: yönü önemli parçalar doğru mu?', 'Look one last time: are the parts with a direction fitted correctly?', 'انظر مرة أخيرة: هل القطع ذات الاتجاه مركَّبة بالشكل الصحيح؟'],
-  enerji_devam: ['Ölçtüm, bitir', 'Measured, finish', 'قِستُ، أنهِ'],
+  enerji_devam: ['Ölçtüm, devam et', 'Measured, continue', 'قِستُ، تابع'],
+  // Takmadan önce sınama
+  sina_baslik: ['Takmadan önce ölçü aletiyle sınamak isterseniz', 'If you want to test it with the multimeter before fitting', 'إن أردت اختبارها بجهاز القياس قبل التركيب'],
+  sina_kural: ['Bu sınama parça karta takılmadan ve elektrik yokken yapılır.', 'This test is done before the part is fitted and with no power applied.', 'يُجرى هذا الاختبار قبل تركيب القطعة ومن دون كهرباء.'],
+  sina_direnc: ['Ölçü aletini direnç konumuna getirip iki ucundan ölçün: {deger} çevresinde olmalı. Son bandı altın olan dirençte yüzde 5, kahverengi olanda yüzde 1 fark olağandır. Çok küçük dirençlerde ölçü uçlarının kendi direnci (0,2 – 0,5 Ω) okunan değere eklenir.', 'Set the multimeter to resistance and measure across the two ends: it should read about {deger}. A difference of 5 percent is normal when the last band is gold, 1 percent when it is brown. On very small resistors the resistance of the test leads themselves (0.2 – 0.5 Ω) adds to the reading.', 'اضبط جهاز القياس على وضع المقاومة وقِس بين الطرفين: يجب أن يقرأ نحو {deger}. فرق 5 بالمئة طبيعي إن كان الشريط الأخير ذهبيًا، و1 بالمئة إن كان بنيًا. في المقاومات الصغيرة جدًا تُضاف مقاومة سلكَي القياس نفسيهما (0,2 – 0,5 Ω) إلى القراءة.'],
+  sina_diyot: ['Ölçü aletini diyot konumuna getirin. Kırmızı ucu çizgisiz bacağa, siyah ucu çizgili bacağa değdirin: 0,5 – 0,8 V göstermeli. Uçları ters çevirince ekranda "ölçülemedi" işareti (çoğu alette OL) çıkmalı. İki yönde de aynı küçük değer kısa devre, iki yönde de "ölçülemedi" kopukluk demektir: o parçayı kullanmayın.', 'Set the multimeter to diode test. Touch the red probe to the leg without the stripe and the black probe to the leg with the stripe: it should show 0.5 – 0.8 V. With the probes swapped the display should show the over-range sign (OL on most meters). The same small value both ways means a short, over-range both ways means a break: do not use that part.', 'اضبط جهاز القياس على وضع اختبار الثنائي. ألمِس بالطرف الأحمر الرِّجل التي بلا خط وبالأسود الرِّجل ذات الخط: يجب أن يُظهر 0,5 – 0,8 V. عند عكس الطرفين يجب أن تظهر علامة تجاوز المدى (OL في أغلب الأجهزة). القيمة الصغيرة نفسها في الاتجاهين تعني قصرًا، وتجاوز المدى في الاتجاهين يعني قطعًا: لا تستعمل تلك القطعة.'],
+  sina_led: ['Ölçü aletini diyot konumuna getirin. Kırmızı ucu uzun bacağa, siyah ucu kısa bacağa değdirin: çoğu ışıklı diyot hafifçe yanar ya da bir değer gösterir. Mavi ve beyaz olanlar bazı ölçü aletlerinde yanmaz ve değer göstermez; bu, parçanın bozuk olduğu anlamına gelmez.', 'Set the multimeter to diode test. Touch the red probe to the long leg and the black probe to the short leg: most light-emitting diodes glow faintly or show a value. Blue and white ones do not light or show a value on some meters; that does not mean the part is faulty.', 'اضبط جهاز القياس على وضع اختبار الثنائي. ألمِس بالطرف الأحمر الرِّجل الطويلة وبالأسود الرِّجل القصيرة: أغلب الثنائيات الضوئية تُضيء خافتًا أو تُظهر قيمة. الزرقاء والبيضاء لا تُضيء ولا تُظهر قيمة في بعض الأجهزة؛ وهذا لا يعني أن القطعة تالفة.'],
+  sina_kond: ['Ölçü aletinizde kapasite konumu varsa iki bacaktan ölçün: bu tür kondansatörlerde yazan değerden yüzde 20 fark olağandır. Daha önce elektrik görmüş bir kondansatörü ölçmeden önce boşaltın.', 'If your multimeter has a capacitance setting, measure across the two legs: for this kind of capacitor a difference of 20 percent from the printed value is normal. Discharge a capacitor that has had power on it before measuring it.', 'إن كان في جهاز القياس وضع للسعة فقِس بين الرِّجلين: في هذا النوع من المكثفات فرق 20 بالمئة عن القيمة المكتوبة أمر طبيعي. فرّغ المكثف الذي سبق أن وُصل بالكهرباء قبل قياسه.'],
+  sina_bjt: ['Ölçü aletini diyot konumuna getirin ve bacakları ikişer ikişer, iki yönde ölçün. Altı ölçümden yalnız ikisi değer göstermeli (0,5 – 0,8 V); bu iki ölçümde ortak olan bacak bazdır. Ortak bacakta kırmızı uç varsa transistör NPN, siyah uç varsa PNP türüdür. Öbür iki bacak arasında iki yönde de değer görünmemeli.', 'Set the multimeter to diode test and measure the legs two at a time, in both directions. Only two of the six measurements should show a value (0.5 – 0.8 V); the leg common to those two is the base. If the red probe is on the common leg the transistor is NPN; if the black probe is, it is PNP. Between the other two legs there should be no value either way.', 'اضبط جهاز القياس على وضع اختبار الثنائي وقِس الأرجل اثنتين اثنتين في الاتجاهين. قياسان فقط من الستة يجب أن يُظهرا قيمة (0,5 – 0,8 V)؛ والرِّجل المشتركة بينهما هي القاعدة. إن كان الطرف الأحمر على الرِّجل المشتركة فالترانزستور من نوع NPN، وإن كان الأسود فهو PNP. وبين الرِّجلين الأخريين يجب ألا تظهر قيمة في أي اتجاه.'],
+  sina_bjt_not: ['Bu sınama yalnız iki kutuplu transistörler içindir. Parçanız alan etkili türdense (kataloğunda kapı, akaç, kaynak yazar) aşağıdaki gibi sınanmaz.', 'This test is only for bipolar transistors. If your part is a field-effect type (its data sheet says gate, drain, source) it cannot be tested this way.', 'هذا الاختبار للترانزستورات ثنائية القطبية فقط. إن كانت قطعتك من نوع تأثير المجال (ورقة بياناتها تذكر البوابة والمصرف والمنبع) فلا تُختبر بهذه الطريقة.'],
+  sina_fet: ['Bu tür transistör durgun elektriğe duyarlıdır ve ölçü aletiyle tam olarak sınanamaz. Bacaklarına dokunmadan önce topraklı bir metale dokunun; parçayı geldiği koruyucu ambalajda tutun.', 'This kind of transistor is sensitive to static electricity and cannot be fully tested with a multimeter. Touch an earthed metal object before touching its legs; keep the part in the protective packing it came in.', 'هذا النوع من الترانزستورات حساس للكهرباء الساكنة ولا يمكن اختباره كاملًا بجهاز القياس. المس معدنًا مؤرَّضًا قبل لمس أرجله؛ وأبقِ القطعة في عبوتها الواقية.'],
+  sina_dugme: ['Ölçü aletini ötme konumuna getirin ve iki ucunu düğmenin bacaklarına değdirin: düğmeye basınca ötmeli, bırakınca susmalı.', 'Set the multimeter to its beep setting and touch its probes to the legs of the button: it should beep when you press the button and stop when you let go.', 'اضبط جهاز القياس على وضع الصفير وألمِس بطرفيه رِجلَي الزر: يجب أن يصفر عند الضغط ويسكت عند الإفلات.'],
+  // Elektrik altında ölçüm
+  gerilim_baslik: ['Elektrik verince gerilim ölçümü', 'Voltage check with power on', 'قياس الجهد بعد توصيل الكهرباء'],
+  gerilim_acik: ['Şimdi pili ya da beslemeyi bağlayın. İlk anda elinizi karttan uzak tutun; ısınan ya da koku veren parça olursa hemen kesin.', 'Now connect the battery or supply. Keep your hands off the board at first; if a part heats up or smells, cut the power at once.', 'الآن صِل البطارية أو التغذية. أبعِد يديك عن اللوحة في البداية؛ وإن سخنت قطعة أو صدرت رائحة فاقطع الكهرباء فورًا.'],
+  gerilim_hazirla: ['Ölçü aletini doğru gerilim konumuna getirin (üstünde düz çizgi olan V). Siyah kablo ortak yuvaya (COM), kırmızı kablo V yazan yuvaya takılı olmalı; kırmızı kablo A yazan yuvadaysa ölçmeyin, kısa devre olur. Siyah ucu toprağa, kırmızı ucu ölçülecek noktaya değdirin.', 'Set the multimeter to DC voltage (the V with a straight line above it). The black lead must be in the common socket (COM) and the red lead in the socket marked V; if the red lead is in the socket marked A do not measure, it makes a short circuit. Touch the black probe to ground and the red probe to the point to be measured.', 'اضبط جهاز القياس على الجهد المستمر (حرف V وفوقه خط مستقيم). يجب أن يكون السلك الأسود في المقبس المشترك (COM) والأحمر في المقبس المكتوب عليه V؛ وإن كان الأحمر في المقبس المكتوب عليه A فلا تقِس، لأنه يسبب دارة قصر. ألمِس بالطرف الأسود الأرضي وبالأحمر النقطة المراد قياسها.'],
+  gerilim_kural: ['Elektrik varken yalnız gerilim ölçülür. Direnç, ötme ve diyot konumlarını elektrik varken kullanmayın.', 'With power on, measure voltage only. Do not use the resistance, beep or diode settings while power is on.', 'والكهرباء موصولة يُقاس الجهد فقط. لا تستعمل أوضاع المقاومة والصفير والثنائي والكهرباء موصولة.'],
+  gerilim_eksi: ['Ekranda eksi işareti görürseniz uçları ters tutuyorsunuz; zararı yoktur, yer değiştirin.', 'If you see a minus sign on the display you are holding the probes the wrong way round; it does no harm, swap them.', 'إن رأيت علامة السالب على الشاشة فأنت تمسك الطرفين معكوسين؛ لا ضرر في ذلك، بدّلهما.'],
+  gerilim_cift: ['{hat} hattı: siyah uç {b}, kırmızı uç {a}. Yaklaşık {v} V göstermeli.', 'Line {hat}: black probe on {b}, red probe on {a}. It should show about {v} V.', 'الخط {hat}: الطرف الأسود على {b} والأحمر على {a}. يجب أن يُظهر نحو {v} V.'],
+  gerilim_cift_adsiz: ['{hat} hattı: siyah uç {b}, kırmızı uç {a}. Besleme geriliminize yakın bir değer göstermeli.', 'Line {hat}: black probe on {b}, red probe on {a}. It should show a value close to your supply voltage.', 'الخط {hat}: الطرف الأسود على {b} والأحمر على {a}. يجب أن يُظهر قيمة قريبة من جهد التغذية لديك.'],
+  gerilim_entegre: ['{ad} entegresinin beslemesi: siyah uç {b}, kırmızı uç {a}. Yaklaşık {v} V göstermeli.', 'Supply of integrated circuit {ad}: black probe on {b}, red probe on {a}. It should show about {v} V.', 'تغذية الدارة المتكاملة {ad}: الطرف الأسود على {b} والأحمر على {a}. يجب أن يُظهر نحو {v} V.'],
+  gerilim_entegre_adsiz: ['{ad} entegresinin beslemesi: siyah uç {b}, kırmızı uç {a}. Besleme geriliminize yakın bir değer göstermeli.', 'Supply of integrated circuit {ad}: black probe on {b}, red probe on {a}. It should show a value close to your supply voltage.', 'تغذية الدارة المتكاملة {ad}: الطرف الأسود على {b} والأحمر على {a}. يجب أن يُظهر قيمة قريبة من جهد التغذية لديك.'],
+  gerilim_duzenleyici: ['Bu hat bir gerilim düzenleyicinin çıkışı: {alt} – {ust} V arasında olmalı (yüzde 5).', 'This line is the output of a voltage regulator: it should be between {alt} and {ust} V (5 percent).', 'هذا الخط هو خرج منظّم جهد: يجب أن يكون بين {alt} و{ust} V (5 بالمئة).'],
+  gerilim_yol: ['Besleme ile bu nokta arasında diyot ya da direnç varsa değer biraz düşük çıkar (bir diyot yaklaşık 0,5 – 0,8 V düşürür).', 'If there is a diode or resistor between the supply and this point the value comes out a little lower (a diode drops about 0.5 – 0.8 V).', 'إن كان بين التغذية وهذه النقطة ثنائي أو مقاومة فستكون القيمة أقل قليلًا (الثنائي يُسقط نحو 0,5 – 0,8 V).'],
+  gerilim_yakin: ['Yakın bir değer', 'A close value', 'قيمة قريبة'],
+  gerilim_farkli: ['Sıfır ya da çok farklı', 'Zero or very different', 'صفر أو مختلفة جدًا'],
+  gerilim_tutmadi: ['Elektriği kesin. Sırayla bakın: önce bağlantılar ve lehimler, sonra besleme (pil dolu mu, adaptör doğru mu, artı ile eksi ters mi), sonra ters takılmış ya da bozuk parça.', 'Cut the power. Check in this order: first the connections and joints, then the supply (is the battery charged, is it the right adapter, are plus and minus swapped), then a part fitted the wrong way or faulty.', 'اقطع الكهرباء. افحص بهذا الترتيب: التوصيلات واللحامات أولًا، ثم التغذية (هل البطارية مشحونة، هل المحوّل صحيح، هل الموجب والسالب معكوسان)، ثم قطعة معكوسة أو تالفة.'],
+  gerilim_tehlikeli: ['Bu kartta şebeke gerilimi ya da 30 V üstü gerilim taşıyan hat var: {hatlar}. Program bu kartta elektrik altında ölçüm yaptırmaz; ölçü aletleri 30 V\'tan başlayarak tehlike uyarısı verir. Kartı elektriğe bağlamadan önce bir uzmana gösterin.', 'This board has a line carrying mains voltage or more than 30 V: {hatlar}. The program does not guide measurements with power on for this board; multimeters show a hazard warning from 30 V upwards. Show the board to an expert before connecting it to power.', 'في هذه اللوحة خط يحمل جهد الشبكة أو أكثر من 30 V: {hatlar}. لا يوجّه البرنامج قياسات والكهرباء موصولة في هذه اللوحة؛ فأجهزة القياس تُظهر تحذير خطر ابتداءً من 30 V. اعرض اللوحة على خبير قبل وصلها بالكهرباء.'],
+  gerilim_taninamadi: ['Toprak ve besleme hatları adlarından tanınamadı; program hangi noktaların ölçüleceğini çıkaramıyor. Elektrik verince devrenin beklenen işi yapıp yapmadığına bakın.', 'The ground and supply lines could not be recognised from their names; the program cannot work out which points to measure. After applying power, see whether the circuit does what it should.', 'تعذّر تمييز خطَّي الأرضي والتغذية من اسميهما؛ لا يستطيع البرنامج تحديد نقاط القياس. بعد توصيل الكهرباء انظر هل تؤدي الدارة عملها المتوقع.'],
+  gerilim_devam: ['Ölçtüm, bitir', 'Measured, finish', 'قِستُ، أنهِ'],
+  kaynak_olcme: ['Ölçme kuralları ve değerleri: Fluke uygulama notları ve kullanım kılavuzları, Vishay, Panasonic, Texas Instruments ve AMS belgeleri, All About Circuits ders kitabı.', 'Measuring rules and values: Fluke application notes and manuals, Vishay, Panasonic, Texas Instruments and AMS documents, the All About Circuits textbook.', 'قواعد القياس وقيمه: ملاحظات Fluke التطبيقية وكتيّباتها، ووثائق Vishay و Panasonic و Texas Instruments و AMS، وكتاب All About Circuits.'],
   // Bitiş
   bitis_baslik: ['Montaj bitti', 'Assembly finished', 'انتهى التجميع'],
-  bitis_temiz: ['Bütün parçalar takıldı ve ölçümler tuttu. Artık elektrik verebilirsiniz. İlk açışta elinizi karttan uzak tutun; ısınan ya da koku veren parça olursa hemen kesin.', 'All parts are fitted and the measurements passed. You can apply power now. Keep your hands away from the board at first power-up; if a part heats up or smells, cut the power at once.', 'رُكّبت كل القطع ونجحت القياسات. يمكنك الآن توصيل الكهرباء. أبعِد يديك عن اللوحة عند أول تشغيل؛ وإن سخنت قطعة أو صدرت رائحة فاقطع الكهرباء فورًا.'],
+  bitis_temiz: ['Bütün parçalar takıldı ve ölçümler tuttu. Kartınız hazır.', 'All parts are fitted and the measurements passed. Your board is ready.', 'رُكّبت كل القطع ونجحت القياسات. لوحتك جاهزة.'],
   bitis_eksik: ['Montaj tamamlanmadı: geçilen parça ya da tutmayan ölçüm var. Bunları düzeltmeden elektrik vermeyin.', 'The assembly is not complete: there are skipped parts or failed measurements. Do not apply power before fixing them.', 'لم يكتمل التجميع: توجد قطع متجاوَزة أو قياسات فاشلة. لا توصل الكهرباء قبل إصلاحها.'],
   bitis_gecilen: ['Geçilen parçalar: {adlar}', 'Skipped parts: {adlar}', 'القطع المتجاوَزة: {adlar}'],
   bitis_tutmayan: ['Tutmayan ölçüm sayısı: {n}', 'Failed measurements: {n}', 'عدد القياسات الفاشلة: {n}'],
@@ -17483,6 +17515,17 @@ const toprakMi = (hat) => TOPRAK.test(sadeAd(hat));
 const beslemeMi = (hat) => !toprakMi(hat) && BESLEME.test(sadeAd(hat));
 const bagliMi = (hat) => !!hat && !/^unconnected-/.test(hat);
 
+/** Hat adından anma gerilimi: "+5V" → 5, "+3V3" → 3.3, "-12V" → -12. Adında gerilim yazmayan hat (VCC, VBAT) için null. */
+function gerilimOku(hat) {
+  const m = /^([+-]?)(\d+)(?:V(\d+)|\.(\d+)V|V)$/i.exec(sadeAd(hat));
+  if (!m) return null;
+  const v = Number(`${m[2]}.${m[3] ?? m[4] ?? '0'}`);
+  return m[1] === '-' ? -v : v;
+}
+// Şebeke gerilimi taşıdığı adından anlaşılan hatlar: bu kartlarda elektrik altında ölçüm yönlendirmesi verilmez.
+const SEBEKE = /^(AC|AC[_-]?(L|N|IN|[12])|L|N|LINE|NEUTRAL|LIVE|MAINS|PHASE|FAZ|NOTR|VAC|\d+VAC|HV|HT)$/i;
+const sebekeMi = (hat) => SEBEKE.test(sadeAd(hat));
+
 // Aşamalar: 1 üst yüz yüzey, 2 alt yüz yüzey, 3 delikli (üstten takılan), 4 delikli (alttan takılan)
 const asamaNo = (p) => (p.montaj === 'yuzey' ? (p.yuz === 'ust' ? 1 : 2) : (p.yuz === 'ust' ? 3 : 4));
 
@@ -17537,10 +17580,29 @@ function enerjiOncesiOlcumleri(parcalar) {
 }
 
 /**
+ * Elektrik verildikten sonra: adında gerilim yazan her besleme hattı toprağa göre ölçülür; ayrıca her entegrenin kendi besleme ve toprak ucu arasında.
+ * @param {number} enCokGerilim  bu değerin üstünde (mutlak) hat varsa ya da şebeke hattı görülürse ölçüm önerilmez
+ */
+function gerilimOlcumleri(parcalar, enCokGerilim) {
+  const hatlar = new Set(); for (const p of parcalar) for (const u of p.uclar) if (u.hat) hatlar.add(u.hat);
+  const sebeke = [...hatlar].filter(sebekeMi), enerji = enerjiOncesiOlcumleri(parcalar);
+  const yuksek = enerji.beslemeler.filter((h) => { const v = gerilimOku(h); return v !== null && Math.abs(v) > enCokGerilim; });
+  if (sebeke.length || yuksek.length) return { olcumler: [], tehlikeli: [...sebeke, ...yuksek].map(sadeAd), toprak: enerji.toprak };
+  if (!enerji.toprak) return { olcumler: [], tehlikeli: [], toprak: null };
+  const olcumler = enerji.olcumler.map((o) => ({ tur: 'hat', hat: o.hat, toprak: o.toprak, kirmizi: o.a, siyah: o.b, beklenen: gerilimOku(o.hat) }));
+  for (const p of parcalar) {
+    if (p.sinif !== 'entegre') continue;
+    const siyah = p.uclar.find((u) => u.hat === enerji.toprak), kirmizi = p.uclar.find((u) => beslemeMi(u.hat));
+    if (siyah && kirmizi) olcumler.push({ tur: 'entegre', ref: p.ref, hat: kirmizi.hat, toprak: enerji.toprak, kirmizi: { ref: p.ref, no: kirmizi.no, x: kirmizi.x, y: kirmizi.y }, siyah: { ref: p.ref, no: siyah.no, x: siyah.x, y: siyah.y }, beklenen: gerilimOku(kirmizi.hat) });
+  }
+  return { olcumler: olcumler.slice(0, 12), tehlikeli: [], toprak: enerji.toprak };
+}
+
+/**
  * @returns {{ parcalar, atlanan, adimlar, enerji, sayilar }}
  * adimlar: { tur: 'asama', asama } | { tur: 'parca', parca, sira } | { tur: 'olcum', olcumler, asama } | { tur: 'enerji', olcumler } | { tur: 'bitis' }
  */
-function planKur(kart, kitBul = null) {
+function planKur(kart, kitBul = null, enCokGerilim = 50) {
   const { parcalar: ham, atlanan } = parcalariCikar(kart, kitBul);
   const parcalar = sirala(ham);
   const adimlar = [], lehimliler = [];
@@ -17560,7 +17622,7 @@ function planKur(kart, kitBul = null) {
   }
   obegiKapat(oncekiAsama);
   const enerji = enerjiOncesiOlcumleri(parcalar);
-  if (parcalar.length) { adimlar.push({ tur: 'enerji', olcumler: enerji.olcumler, toprak: enerji.toprak }); adimlar.push({ tur: 'bitis' }); }
+  if (parcalar.length) { adimlar.push({ tur: 'enerji', olcumler: enerji.olcumler, toprak: enerji.toprak }); const g = gerilimOlcumleri(parcalar, enCokGerilim); adimlar.push({ tur: 'gerilim', olcumler: g.olcumler, tehlikeli: g.tehlikeli, toprak: g.toprak }); adimlar.push({ tur: 'bitis' }); }
   const sayilar = { parca: parcalar.length, yuzey: parcalar.filter((p) => p.montaj === 'yuzey').length, delikli: parcalar.filter((p) => p.montaj === 'delikli').length, kutuplu: parcalar.filter((p) => p.kutup.tur !== 'yok').length, zor: parcalar.filter((p) => p.zorluk !== 'kolay').length };
   return { parcalar, atlanan, adimlar, enerji, sayilar };
 }
@@ -17583,7 +17645,7 @@ function kartKimligi(parcalar) {
   return `${parcalar.length}-${h.toString(16)}`;
 }
 
-return { planKur, parcaListesi, kartKimligi, toprakMi, beslemeMi, sadeAd, asamaNo, baglantiOlcumleri, enerjiOncesiOlcumleri };
+return { gerilimOku, sebekeMi, gerilimOlcumleri, planKur, parcaListesi, kartKimligi, toprakMi, beslemeMi, sadeAd, asamaNo, baglantiOlcumleri, enerjiOncesiOlcumleri };
 })();
 
 // ===== rehber/resim.mjs
@@ -17794,7 +17856,7 @@ function kartCiz(kart, parcalar, s = {}) {
   // Ölçüm noktaları
   (s.noktalar ?? []).forEach((n, i) => {
     const r = Math.max(olcek * 2.4, 1.3);
-    c.push(`<circle cx="${s2(X(n.x))}" cy="${s2(n.y)}" r="${s2(r)}" class="k-olcum${i ? ' k-olcum-2' : ''}" stroke-width="${s2(Math.max(olcek * 0.8, 0.3))}"/>`);
+    c.push(`<circle cx="${s2(X(n.x))}" cy="${s2(n.y)}" r="${s2(r)}" class="k-olcum${n.renk ? ` k-olcum-${n.renk}` : i ? ' k-olcum-2' : ''}" stroke-width="${s2(Math.max(olcek * 0.8, 0.3))}"/>`);
     c.push(`<text x="${s2(X(n.x))}" y="${s2(n.y - r - olcek)}" font-size="${s2(Math.max(olcek * 3.4, 1.5))}" class="k-olcum-yazi">${kacir(n.etiket ?? '')}</text>`);
   });
   c.push('</svg>');
@@ -17892,7 +17954,7 @@ function fotoCiz(foto, parcalar, kutu, s = {}) {
     const k = kutu(aktif), [mx, my] = N((k.x1 + k.x2) / 2, k.y2);
     c.push(`<text x="${s1(mx)}" y="${s1(my + kalin * 9)}" font-size="${s1(kalin * 7)}" class="f-yazi f-sari">${kacir(aktif.ref)}</text>`);
   }
-  (s.noktalar ?? []).forEach((n, i) => { const [x, y] = N(n.x, n.y), r = kalin * 7; c.push(`<circle cx="${s1(x)}" cy="${s1(y)}" r="${s1(r)}" class="f-olcum${i ? ' f-olcum-2' : ''}" stroke-width="${s1(kalin * 1.6)}"/>`, `<text x="${s1(x)}" y="${s1(y - r - kalin * 3)}" font-size="${s1(kalin * 10)}" class="f-yazi">${kacir(n.etiket ?? '')}</text>`); });
+  (s.noktalar ?? []).forEach((n, i) => { const [x, y] = N(n.x, n.y), r = kalin * 7; c.push(`<circle cx="${s1(x)}" cy="${s1(y)}" r="${s1(r)}" class="f-olcum${n.renk ? ` f-olcum-${n.renk}` : i ? ' f-olcum-2' : ''}" stroke-width="${s1(kalin * 1.6)}"/>`, `<text x="${s1(x)}" y="${s1(y - r - kalin * 3)}" font-size="${s1(kalin * 10)}" class="f-yazi">${kacir(n.etiket ?? '')}</text>`); });
   c.push('</svg>');
   return c.join('');
 }
@@ -17948,7 +18010,8 @@ const { kartCiz, parcaKutusu } = __m["rehber/kart_cizim.mjs"];
 const { kitapliktaBul, ucAnlami } = __m["rehber/kitaplik_bilgi.mjs"];
 const { dayanakUclari, donusumBul, enBuyukSapma, fotoCiz } = __m["rehber/foto.mjs"];
 
-const SURUM = '1.2.0';
+const SURUM = '1.3.0';
+const EN_COK_GERILIM = 30;   // V; ölçü aletleri bu değerden başlayarak tehlike uyarısı verir (Fluke kılavuzu)
 const $ = (id) => document.getElementById(id);
 function el(ad, ozellik = {}, ...cocuklar) {
   const e = document.createElement(ad);
@@ -18044,6 +18107,22 @@ function yapilacaklar(p) {
   return s;
 }
 
+/** Parçayı takmadan önce ölçü aletiyle sınama metni; kaynağı doğrulanmış türler için. */
+function sinamaMetni(p, b) {
+  if (p.ucSayisi > 3) return null;
+  if (p.sinif === 'direnc' && b.olcu && p.ucSayisi === 2) return [t('sina_direnc', { deger: b.olcu })];
+  if (p.sinif === 'diyot' && p.ucSayisi === 2) return [t('sina_diyot')];
+  if (p.sinif === 'led' && p.ucSayisi === 2) return [t('sina_led')];
+  if (p.sinif === 'kond_elektrolitik') return [t('sina_kond')];
+  if (p.sinif === 'dugme' && p.ucSayisi === 2) return [t('sina_dugme')];
+  if (p.sinif === 'transistor' && p.ucSayisi === 3) {
+    const kit = p.kitaplik?.kit ?? '';
+    if (/^Transistor_FET/.test(kit)) return [t('sina_fet')];
+    return /^Transistor_BJT/.test(kit) ? [t('sina_bjt')] : [t('sina_bjt'), t('sina_bjt_not')];
+  }
+  return null;
+}
+
 // ------------------------------------------------------------------ ekranlar
 function perde(metin) { $('perde').hidden = !metin; $('perde-metin').textContent = metin || ''; }
 function ileti(metin, ayrinti = []) {
@@ -18062,8 +18141,8 @@ function ustCiz() {
   $('kart-adi').textContent = durum.ekran === 'giris' ? '' : durum.kartAdi;
   $('alt').replaceChildren(
     el('details', {}, el('summary', {}, t('kaynaklar')),
-      el('p', {}, t('kaynak_cekirdek', { surum: durum.cekirdek?.surum ?? '' })), el('p', {}, t('kaynak_kitaplik')), el('p', {}, t('kaynak_klc')),
-      el('ul', { class: 'kaynak-liste' }, ...[['Kester', 'https://www.mouser.com/datasheet/2/213/TDS_245_flux-cored_wire-1131870.pdf'], ['Hakko', 'https://www.hakko.com/english/support/maintenance/detail.php?seq=103'], ['Weller', 'https://pages.astro.umd.edu/~aharris1/docs/WellerSoldering.pdf'], ['Digi-Key', 'https://www.digikey.com/en/maker/tutorials/2021/how-to-populate-a-pcb'], ['HSE', 'https://www.hse.gov.uk/pubns/indg249.pdf'], ['KiCad', 'https://www.kicad.org/libraries/license/'], ['KLC', 'https://klc.kicad.org/']].map(([a, u]) => el('li', {}, el('a', { href: u, rel: 'noopener' }, a))))),
+      el('p', {}, t('kaynak_cekirdek', { surum: durum.cekirdek?.surum ?? '' })), el('p', {}, t('kaynak_kitaplik')), el('p', {}, t('kaynak_klc')), el('p', {}, t('kaynak_olcme')),
+      el('ul', { class: 'kaynak-liste' }, ...[['Kester', 'https://www.mouser.com/datasheet/2/213/TDS_245_flux-cored_wire-1131870.pdf'], ['Hakko', 'https://www.hakko.com/english/support/maintenance/detail.php?seq=103'], ['Weller', 'https://pages.astro.umd.edu/~aharris1/docs/WellerSoldering.pdf'], ['Digi-Key', 'https://www.digikey.com/en/maker/tutorials/2021/how-to-populate-a-pcb'], ['HSE', 'https://www.hse.gov.uk/pubns/indg249.pdf'], ['KiCad', 'https://www.kicad.org/libraries/license/'], ['KLC', 'https://klc.kicad.org/'], ['Fluke', 'https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-dc-voltage-with-a-digital-multimeter'], ['All About Circuits', 'https://www.allaboutcircuits.com/textbook/']].map(([a, u]) => el('li', {}, el('a', { href: u, rel: 'noopener' }, a))))),
     el('p', { class: 'ince' }, t('kaynak_uyari')), el('p', { class: 'ince' }, t('surum', { s: SURUM })),
     ...(kabuk() ? [el('div', { class: 'dugmeler' }, el('button', { type: 'button', class: 'dugme ince', onclick: () => { durum.guncelleme = { metin: t('guncelleme_denetleniyor'), serit: null }; ustCiz(); kabuk().guncellemeyiDenetle(); } }, t('guncelleme_denetle')), el('span', { role: 'status', class: 'ince' }, durum.guncelleme?.metin ?? ''))] : []));
   const g = durum.guncelleme, serit = $('surum-serit');
@@ -18146,7 +18225,7 @@ function ilerleme() {
   return el('div', { class: 'ilerleme' }, el('progress', { max: String(tum), value: String(biten), 'aria-label': t('adimlar') }), el('span', {}, `${biten} / ${tum}`));
 }
 function adimListesi() {
-  const ad = (a, i) => (a.tur === 'parca' ? `${a.sira}. ${a.parca.ref} · ${sinifAdi(a.parca)}` : a.tur === 'asama' ? t(`asama_${a.asama}`) : a.tur === 'olcum' ? t('olcum_baslik') : a.tur === 'enerji' ? t('enerji_baslik') : t('bitis_baslik'));
+  const ad = (a, i) => (a.tur === 'parca' ? `${a.sira}. ${a.parca.ref} · ${sinifAdi(a.parca)}` : a.tur === 'asama' ? t(`asama_${a.asama}`) : a.tur === 'olcum' ? t('olcum_baslik') : a.tur === 'enerji' ? t('enerji_baslik') : a.tur === 'gerilim' ? t('gerilim_baslik') : t('bitis_baslik'));
   return el('details', { class: 'adim-liste' }, el('summary', {}, t('adimlar')),
     el('ol', {}, durum.plan.adimlar.map((a, i) => el('li', { class: a.tur === 'parca' ? '' : 'ara' }, el('button', { type: 'button', class: 'baglanti', 'aria-current': i === durum.adimNo ? 'step' : null, onclick: () => git(i) }, ad(a, i)),
       a.tur === 'parca' && durum.bitenler.has(a.parca.ref) ? el('span', { class: 'rozet iyi' }, t('bitti_isareti')) : null, a.tur === 'parca' && durum.gecilenler.has(a.parca.ref) ? el('span', { class: 'rozet' }, t('gecildi_isareti')) : null))));
@@ -18248,13 +18327,17 @@ function adimCiz() {
       yon ? el('div', { class: 'kutu hata yon' }, el('p', { class: 'kutu-baslik' }, t('yon_baslik')), el('p', {}, yon), p.kareUc ? el('p', {}, t('yon_kare')) : null, !p.kutup.kesin && p.kutup.tur === 'isaretli' ? el('p', { class: 'ince' }, t('yon_kesin_degil')) : null,
         el('label', { class: 'onay' }, el('input', { type: 'checkbox', id: 'yon-onay', checked: durum.yonOnay.has(p.ref), onchange: (e) => { if (e.target.checked) durum.yonOnay.add(p.ref); else durum.yonOnay.delete(p.ref); sonraki.disabled = !e.target.checked; kaydet(); } }), el('span', {}, t('yon_onay'))))
         : el('p', { class: 'ince' }, t('yon_yok')),
+      ...(sinamaMetni(p, b) ? [el('details', { class: 'sinama' }, el('summary', {}, t('sina_baslik')), ...sinamaMetni(p, b).map((m) => el('p', {}, m)), el('p', { class: 'ince' }, t('sina_kural')))] : []),
       el('h3', {}, t('yapilacak')), el('ol', { class: 'madde' }, yapilacaklar(p).map((m) => el('li', {}, m))),
       el('div', { class: 'dugmeler' }, geri, sonraki, el('button', { type: 'button', class: 'dugme ince', onclick: () => { durum.gecilenler.add(p.ref); durum.bitenler.delete(p.ref); git(durum.adimNo + 1); } }, t('atla'))))];
   }
-  if (a.tur === 'olcum' || a.tur === 'enerji') {
-    const enerji = a.tur === 'enerji', no = durum.adimNo;
-    const iyi = enerji ? 'otmuyor' : 'ottu', kotu = enerji ? 'otuyor' : 'otmedi';
-    const devam = el('button', { type: 'button', class: 'dugme ana', onclick: () => git(no + 1) }, t(enerji ? 'enerji_devam' : 'olcum_devam'));
+  if (a.tur === 'olcum' || a.tur === 'enerji' || a.tur === 'gerilim') {
+    const enerji = a.tur === 'enerji', gerilim = a.tur === 'gerilim', no = durum.adimNo;
+    const iyi = gerilim ? 'gerilim_yakin' : enerji ? 'otmuyor' : 'ottu', kotu = gerilim ? 'gerilim_farkli' : enerji ? 'otuyor' : 'otmedi';
+    const sayi = (v) => String(Math.round(v * 100) / 100).replace('.', dil() === 'en' ? '.' : ',');
+    const duzenleyiciCikisi = (hat) => durum.plan.parcalar.some((p) => p.sinif === 'duzenleyici' && p.uclar.some((u) => u.hat === hat && ucAnlami(u.islev || p.kitaplik?.uclar.find(([n]) => n === u.no)?.[1] || '') === 'cikis'));
+    const gerilimMetni = (o) => { const d = { hat: sadeAd(o.hat), ad: o.ref ?? '', a: ucAdi(o.kirmizi), b: ucAdi(o.siyah), v: o.beklenen === null ? '' : sayi(o.beklenen) }; return t(`gerilim_${o.tur === 'entegre' ? 'entegre' : 'cift'}${o.beklenen === null ? '_adsiz' : ''}`, d); };
+    const devam = el('button', { type: 'button', class: 'dugme ana', onclick: () => git(no + 1) }, t(gerilim ? 'gerilim_devam' : enerji ? 'enerji_devam' : 'olcum_devam'));
     const durumYazi = el('p', { class: 'uyari-yazi', role: 'status' });
     const guncelle = () => {
       const yanit = a.olcumler.map((_, i) => durum.olcum[olcumAnahtari(no, i)]);
@@ -18263,18 +18346,23 @@ function adimCiz() {
       durumYazi.textContent = eksik ? t('olcum_eksik') : kalan ? t('olcum_kalan', { n: kalan }) : '';
     };
     const kartlar = a.olcumler.map((o, i) => {
-      const anahtar = olcumAnahtari(no, i), oneri = el('p', { class: 'kutu uyari', hidden: durum.olcum[anahtar] !== 'tutmadi' }, t(enerji ? 'enerji_kisa' : 'olcum_tutmadi'));
+      const anahtar = olcumAnahtari(no, i), oneri = el('p', { class: 'kutu uyari', hidden: durum.olcum[anahtar] !== 'tutmadi' }, t(gerilim ? 'gerilim_tutmadi' : enerji ? 'enerji_kisa' : 'olcum_tutmadi'));
+      const u1 = gerilim ? o.kirmizi : o.a, u2 = gerilim ? o.siyah : o.b;
       const sec = (v) => { durum.olcum[anahtar] = v; oneri.hidden = v !== 'tutmadi'; for (const d of dugmeler.children) d.setAttribute('aria-pressed', String(d.dataset.v === v)); kaydet(); guncelle(); };
       const dugmeler = el('div', { class: 'dugmeler' }, ...[[iyi, 'tuttu'], [kotu, 'tutmadi']].map(([ad, v]) => el('button', { type: 'button', class: 'dugme', 'data-v': v, 'aria-pressed': String(durum.olcum[anahtar] === v), onclick: () => sec(v) }, t(ad))));
       const yuz = 'ust';
       return el('li', { class: 'olcum-karti' },
-        el('p', { class: 'buyuk-yazi' }, enerji ? t('enerji_cift', { hat: sadeAd(o.hat), toprak: sadeAd(o.toprak), a: ucAdi(o.a), b: ucAdi(o.b) }) : t('olcum_cift', { a: ucAdi(o.a), b: ucAdi(o.b) })),
-        kartGorunumu({ cifteYuz: false, yuz: () => yuz, cizim: () => ({ noktalar: [{ ...o.a, etiket: `${o.a.ref}·${o.a.no}` }, { ...o.b, etiket: `${o.b.ref}·${o.b.no}` }], baslik: '' }) }, false), dugmeler, oneri);
+        el('p', { class: 'buyuk-yazi' }, gerilim ? gerilimMetni(o) : enerji ? t('enerji_cift', { hat: sadeAd(o.hat), toprak: sadeAd(o.toprak), a: ucAdi(o.a), b: ucAdi(o.b) }) : t('olcum_cift', { a: ucAdi(o.a), b: ucAdi(o.b) })),
+        gerilim && o.beklenen !== null && duzenleyiciCikisi(o.hat) ? el('p', {}, t('gerilim_duzenleyici', { alt: sayi(Math.abs(o.beklenen) * 0.95), ust: sayi(Math.abs(o.beklenen) * 1.05) })) : gerilim && o.beklenen !== null ? el('p', { class: 'ince' }, t('gerilim_yol')) : null,
+        kartGorunumu({ cifteYuz: false, yuz: () => yuz, cizim: () => ({ noktalar: [{ ...u2, etiket: `${u2.ref}·${u2.no}`, renk: gerilim ? 'siyah' : null }, { ...u1, etiket: `${u1.ref}·${u1.no}`, renk: gerilim ? 'kirmizi' : null }], baslik: '' }) }, false), dugmeler, oneri);
     });
     const kutuplular = enerji ? durum.plan.parcalar.filter((p) => p.kutup.tur !== 'yok' && p.kutup.tur !== 'yonlu') : [];
     guncelle();
-    return [ust, el('section', { class: 'bolum' }, el('h2', {}, t(enerji ? 'enerji_baslik' : 'olcum_baslik')),
-      el('p', { class: 'buyuk-yazi' }, t(enerji ? 'enerji_acik' : 'olcum_hazirla')), enerji && a.olcumler.length ? el('p', {}, t('olcum_hazirla')) : null,
+    if (gerilim && a.tehlikeli.length) return [ust, el('section', { class: 'bolum' }, el('h2', {}, t('gerilim_baslik')), el('p', { class: 'kutu hata' }, t('gerilim_tehlikeli', { hatlar: a.tehlikeli.join(', ') })), el('div', { class: 'dugmeler' }, geri, devam))];
+    return [ust, el('section', { class: 'bolum' }, el('h2', {}, t(gerilim ? 'gerilim_baslik' : enerji ? 'enerji_baslik' : 'olcum_baslik')),
+      el('p', { class: 'buyuk-yazi' }, t(gerilim ? 'gerilim_acik' : enerji ? 'enerji_acik' : 'olcum_hazirla')), enerji && a.olcumler.length ? el('p', {}, t('olcum_hazirla')) : null,
+      ...(gerilim && a.olcumler.length ? [el('p', {}, t('gerilim_hazirla')), el('p', { class: 'kutu uyari' }, t('gerilim_kural')), el('p', { class: 'ince' }, t('gerilim_eksi'))] : []),
+      gerilim && !a.olcumler.length ? el('p', { class: 'kutu uyari' }, t('gerilim_taninamadi')) : null,
       enerji && !a.olcumler.length ? el('p', { class: 'kutu uyari' }, t('enerji_taninamadi')) : null,
       el('ol', { class: 'olcumler' }, kartlar), enerji && a.olcumler.length ? el('p', { class: 'ince' }, t('enerji_not')) : null,
       kutuplular.length ? el('div', { class: 'kutu' }, el('p', { class: 'kutu-baslik' }, t('enerji_yon')), el('p', { class: 'kod buyuk' }, kutuplular.map((p) => p.ref).join(', '))) : null,
@@ -18294,7 +18382,7 @@ function kayitMetni() {
   const s = [t('ad'), `${t('kayit_kart')}: ${durum.kartAdi}`, `${t('kayit_tarih')}: ${new Date().toLocaleDateString(dil() === 'tr' ? 'tr-TR' : dil() === 'ar' ? 'ar' : 'en-GB')}`, ''];
   durum.plan.adimlar.forEach((a, no) => {
     if (a.tur === 'parca') s.push(`${t('kayit_parca')} ${a.sira}: ${a.parca.ref} ${a.parca.deger ?? ''} — ${durum.bitenler.has(a.parca.ref) ? t('bitti_isareti') : t('kayit_yapilmadi')}`);
-    else if (a.tur === 'olcum' || a.tur === 'enerji') a.olcumler.forEach((o, i) => { const v = durum.olcum[olcumAnahtari(no, i)]; s.push(`${t('kayit_olcum')}: ${o.a.ref}·${o.a.no} – ${o.b.ref}·${o.b.no} (${sadeAd(o.hat)}) — ${v === 'tuttu' ? t('kayit_tuttu') : v === 'tutmadi' ? t('kayit_tutmadi') : t('kayit_yapilmadi')}`); });
+    else if (a.tur === 'olcum' || a.tur === 'enerji' || a.tur === 'gerilim') a.olcumler.forEach((o, i) => { const v = durum.olcum[olcumAnahtari(no, i)], u1 = o.a ?? o.kirmizi, u2 = o.b ?? o.siyah; s.push(`${t('kayit_olcum')}: ${u1.ref}·${u1.no} – ${u2.ref}·${u2.no} (${sadeAd(o.hat)}${a.tur === 'gerilim' ? ', V' : ''}) — ${v === 'tuttu' ? t('kayit_tuttu') : v === 'tutmadi' ? t('kayit_tutmadi') : t('kayit_yapilmadi')}`); });
   });
   return s.join('\n');
 }
@@ -18306,7 +18394,7 @@ async function kartiAc(dosyalar, { kok, kaynak, ad, ornek = false, notlar = [] }
     const c = durum.cekirdek, kitaplik = await c.kitaplik();
     const sonuc = await c.denetle(dosyalar, { kok: kok ?? undefined, kaynak: kaynak ?? null, kitaplik });
     if (!sonuc.kart) { ileti(t('kart_yok')); return false; }
-    const plan = planKur(sonuc.kart, kitaplik ? (k) => kitapliktaBul(c.kitaplikIslevleri, kitaplik, k) : null);
+    const plan = planKur(sonuc.kart, kitaplik ? (k) => kitapliktaBul(c.kitaplikIslevleri, kitaplik, k) : null, EN_COK_GERILIM);
     if (!plan.parcalar.length) { ileti(t('parca_yok')); return false; }
     Object.assign(durum, { sonuc, kart: sonuc.kart, plan, ornekMi: ornek, notlar, onay: false, adimNo: 0, bitenler: new Set(), gecilenler: new Set(), olcum: {}, yonOnay: new Set(), gorunum: 'takma', foto: null, fotoGoster: false, sihirbaz: null });
     durum.kartAdi = ornek ? t('ornek_adi') : (ad || sonuc.ozet.ad || String(sonuc.ozet.kart ?? '').replace(/^.*\//, '').replace(/\.kicad_pcb$/i, ''));
