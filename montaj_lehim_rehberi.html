@@ -64,6 +64,9 @@ main{max-width:1080px} .bolum{display:grid;gap:12px;margin-bottom:26px;justify-i
 .k-parca{fill:#ffffff14;stroke:#ffffff55;stroke-width:.15} .k-parca.k-bitti{fill:#7fe0a655;stroke:#b9f5cf}
 .k-uc{fill:#c9ced6} .k-uc-bitti{fill:#e6e9ec} .k-delik{fill:#12261b}
 .k-ad{fill:#e8f3ec;text-anchor:middle;font-family:var(--tek);font-weight:700;paint-order:stroke;stroke:#0b2a18;stroke-width:.25} .k-ad-bitti{fill:#b9f5cf}
+.k-bakir{stroke:#c98a4b;stroke-width:1.9;stroke-linecap:round} .k-bosluk{stroke:#12261b;stroke-width:.85;stroke-linecap:round}
+.k-numara{fill:#fff;text-anchor:middle;font-family:var(--tek);font-weight:700;paint-order:stroke;stroke:#0b2a18;stroke-width:.5}
+.k-tel{stroke:#9fd0ff;stroke-width:.55;stroke-linecap:round;opacity:.75} .k-tel-sirada{stroke:#ffd84d;stroke-width:1;stroke-linecap:round}
 .k-halka{fill:none;stroke:#ffd84d;stroke-dasharray:1.6 1;animation:yanson 1.4s ease-in-out infinite} @keyframes yanson{50%{opacity:.35}}
 .k-aktif{fill:#ffd84d99;stroke:#ffd84d;stroke-width:.3} .k-aktif-golge{fill:none;stroke:#ffd84d;stroke-width:.3;stroke-dasharray:.8 .8}
 .k-uc-aktif{fill:#ffb020;stroke:#3a2a00;stroke-width:.15} .k-uc-isaretli{fill:#ff3b30;stroke:#fff;stroke-width:.2}
@@ -17012,7 +17015,7 @@ const M = {
   kart_hazir_acik: ['Bakır yolları fabrikada basılmış, deliklerinin yanında parça adları yazan kart.', 'A board with copper tracks made in a factory and part names printed next to the holes.', 'لوحة مساراتها النحاسية مصنوعة في المصنع، وأسماء القطع مكتوبة بجانب الثقوب.'],
   kart_delikli: ['Delikli plaket', 'Perforated board', 'لوحة مثقبة'],
   kart_delikli_acik: ['Her yeri delik olan, hazır yolu bulunmayan kart. Bağlantıları siz lehimlersiniz.', 'A board full of holes with no ready tracks. You solder the connections yourself.', 'لوحة مليئة بالثقوب بلا مسارات جاهزة. أنت تلحم الوصلات بنفسك.'],
-  delikli_not: ['Bu sürüm hazır kartta adım adım yol gösterir. Delikli plaket için parçaların yerleşimini çıkaran bölüm sonraki sürümde gelecek. Hazırlık listesi ve lehim dersi delikli plakette de aynıdır; aşağıdaki örnek kartla bakabilirsiniz.', 'This version guides you step by step on a printed board. The part that works out a layout for a perforated board comes in the next version. The preparation list and the soldering lesson are the same for a perforated board; you can look at them with the example board below.', 'هذا الإصدار يرشدك خطوة بخطوة على اللوحة المطبوعة. أما قسم توزيع القطع على اللوحة المثقبة فيأتي في الإصدار القادم. قائمة التحضير ودرس اللحام هما نفساهما للوحة المثقبة؛ يمكنك رؤيتهما باللوحة التجريبية في الأسفل.'],
+  delikli_not: ['Aynı proje dosyasını verin: program parçaları deliklere yerleştirir, sonra hangi deliğin hangisine telle bağlanacağını tek tek gösterir. Yalnız bacakları delikten geçen parçalarla olur.', 'Give the same project file: the program places the parts in the holes and then shows, one at a time, which hole is wired to which. It works only with parts whose legs go through holes.', 'أعطِ ملف المشروع نفسه: يوزّع البرنامج القطع على الثقوب ثم يُريك واحدًا بعد آخر أي ثقب يوصل بأي ثقب بسلك. يعمل فقط مع القطع التي تمرّ أرجلها عبر الثقوب.'],
   ac_klasor: ['Proje klasörü seç', 'Choose project folder', 'اختر مجلد المشروع'],
   ac_dosya: ['Dosya seç', 'Choose files', 'اختر ملفات'],
   ac_ornek: ['Örnek kartla dene', 'Try the example board', 'جرّب اللوحة التجريبية'],
@@ -17238,6 +17241,49 @@ const M = {
   gerilim_taninamadi: ['Toprak ve besleme hatları adlarından tanınamadı; program hangi noktaların ölçüleceğini çıkaramıyor. Elektrik verince devrenin beklenen işi yapıp yapmadığına bakın.', 'The ground and supply lines could not be recognised from their names; the program cannot work out which points to measure. After applying power, see whether the circuit does what it should.', 'تعذّر تمييز خطَّي الأرضي والتغذية من اسميهما؛ لا يستطيع البرنامج تحديد نقاط القياس. بعد توصيل الكهرباء انظر هل تؤدي الدارة عملها المتوقع.'],
   gerilim_devam: ['Ölçtüm, bitir', 'Measured, finish', 'قِستُ، أنهِ'],
   kaynak_olcme: ['Ölçme kuralları ve değerleri: Fluke uygulama notları ve kullanım kılavuzları, Vishay, Panasonic, Texas Instruments ve AMS belgeleri, All About Circuits ders kitabı.', 'Measuring rules and values: Fluke application notes and manuals, Vishay, Panasonic, Texas Instruments and AMS documents, the All About Circuits textbook.', 'قواعد القياس وقيمه: ملاحظات Fluke التطبيقية وكتيّباتها، ووثائق Vishay و Panasonic و Texas Instruments و AMS، وكتاب All About Circuits.'],
+  // Delikli plaket
+  alet_kablo: ['Bağlantı teli', 'Hook-up wire', 'سلك توصيل'],
+  alet_kablo_acik: ['Tek damarlı, yalıtkan kaplı, 0,4 – 0,5 mm kalınlıkta. Delikler arasındaki yolları bununla siz kurarsınız.', 'Single-core, insulated, 0.4 – 0.5 mm thick. You build the paths between the holes with it.', 'سلك مفرد معزول بسماكة 0,4 – 0,5 mm. به تصنع أنت المسارات بين الثقوب.'],
+  delik_adi: ['{s}. sütun, {r}. satır', 'column {s}, row {r}', 'العمود {s}، الصف {r}'],
+  uc_no: ['{no}. uç', 'Leg {no}', 'الرِّجل {no}'],
+  plaket_ozet_baslik: ['Plaketiniz', 'Your perforated board', 'لوحتك المثقبة'],
+  plaket_ozet: ['En az {s} sütun ve {r} satır delik gerekir (yaklaşık {en} × {boy} cm). Delik aralığı 2,54 mm olmalı. Çekilecek bağlantı sayısı: {n}.', 'You need at least {s} columns and {r} rows of holes (about {en} × {boy} cm). The hole spacing must be 2.54 mm. Connections to make: {n}.', 'تحتاج إلى {s} عمودًا و{r} صفًا من الثقوب على الأقل (نحو {en} × {boy} cm). يجب أن تكون المسافة بين الثقوب 2,54 mm. عدد التوصيلات: {n}.'],
+  plaket_denetlendi: ['Program çıkardığı telleri tasarımın bağlantı listesiyle karşılaştırdı: eksik ya da yanlış bağlantı yok.', 'The program compared its wires with the connection list of the design: no connection is missing or wrong.', 'قارن البرنامج أسلاكه بقائمة توصيلات التصميم: لا توجد توصيلة ناقصة أو خاطئة.'],
+  plaket_sinir: ['Çok hızlı, çok hassas ya da yüksek akım çeken devreler (telsiz, anten, güçlü motor) plakette hazır karttaki gibi çalışmayabilir.', 'Very fast, very sensitive or high-current circuits (radio, antenna, strong motor) may not work on a perforated board as they do on a printed one.', 'الدارات السريعة جدًا أو الحساسة جدًا أو ذات التيار العالي (لاسلكي، هوائي، محرك قوي) قد لا تعمل على اللوحة المثقبة كما تعمل على المطبوعة.'],
+  plaket_olmaz: ['Bu devre delikli plakete bu hâliyle kurulamaz', 'This circuit cannot be built on a perforated board as it is', 'لا يمكن بناء هذه الدارة على لوحة مثقبة بحالتها هذه'],
+  plaket_tehlikeli: ['Adına göre şebeke gerilimi ya da 30 V üstü gerilim taşıyabilecek hat var: {hatlar}. Böyle bir devreyi plakete elle kurmak tehlikelidir.', 'By its name, a line may carry mains voltage or more than 30 V: {hatlar}. Building such a circuit by hand on a perforated board is dangerous.', 'بحسب الاسم قد يحمل أحد الخطوط جهد الشبكة أو أكثر من 30 V: {hatlar}. بناء دارة كهذه يدويًا على لوحة مثقبة خطر.'],
+  plaket_neden_yuzey: ['Bacağı delikten geçmeyen, yüzeye lehimlenen parçalar: {adlar}. Tasarımda bunların bacaklı eşdeğeri kullanılmalı.', 'Parts soldered on the surface, with no legs for holes: {adlar}. The design must use versions with legs instead.', 'قطع تُلحم على السطح ولا أرجل لها تدخل الثقوب: {adlar}. يجب أن يستعمل التصميم بدائلها ذات الأرجل.'],
+  plaket_neden_aralik: ['Bacak aralığı 2,54 mm deliklere uymayan parçalar: {adlar}.', 'Parts whose leg spacing does not fit 2.54 mm holes: {adlar}.', 'قطع لا تناسب المسافة بين أرجلها ثقوبًا بتباعد 2,54 mm: {adlar}.'],
+  plaket_neden_delik: ['Plakette karşılığı olmayan sabitleme pimi bulunan parçalar: {adlar}.', 'Parts with a fixing peg that has no matching hole on the board: {adlar}.', 'قطع لها مسمار تثبيت لا ثقب يقابله على اللوحة: {adlar}.'],
+  plaket_neden_yer: ['Boş yer bulunamayan parçalar: {adlar}.', 'Parts for which no free space was found: {adlar}.', 'قطع لم يوجد لها مكان فارغ: {adlar}.'],
+  plaket_hazir_gec: ['Hazır kart olarak sürdür', 'Continue as a printed board', 'تابع كلوحة مطبوعة'],
+  asama_5: ['Parçaları plakete dizme', 'Placing the parts on the board', 'توزيع القطع على اللوحة'],
+  asama_6: ['Bağlantı tellerini çekme', 'Making the wire connections', 'توصيل الأسلاك'],
+  plaket_kes: ['En az {s} sütun ve {r} satır deliği olan bir plaket alın. Büyükse kesmeniz gerekmez.', 'Take a board with at least {s} columns and {r} rows of holes. If it is bigger you do not have to cut it.', 'خذ لوحة فيها {s} عمودًا و{r} صفًا من الثقوب على الأقل. إن كانت أكبر فلا داعي لقصّها.'],
+  plaket_isaret: ['Parçaların duracağı yüzü üste getirin ve sol üst köşeyi kalemle işaretleyin. Bütün sayımlar bu köşeden başlar.', 'Turn the side for the parts upwards and mark the top left corner with a pen. All counting starts from this corner.', 'اجعل وجه القطع إلى الأعلى وعلّم الزاوية العليا اليسرى بقلم. كل العدّ يبدأ من هذه الزاوية.'],
+  plaket_bakir: ['Bakır halkalar yalnız bir yüzdeyse o yüz altta kalmalı: lehim oraya yapılır.', 'If the copper rings are on one side only, that side must face down: the soldering is done there.', 'إن كانت الحلقات النحاسية على وجه واحد فقط فيجب أن يكون في الأسفل: اللحام يتم هناك.'],
+  plaket_numara: ['Sütunlar soldan sağa, satırlar yukarıdan aşağıya 1\'den sayılır. Çizimin kenarındaki sayılar bunlardır; isterseniz plakete de yazın.', 'Columns are counted from left to right and rows from top to bottom, starting at 1. These are the numbers at the edge of the drawing; you can write them on the board too.', 'تُعدّ الأعمدة من اليسار إلى اليمين والصفوف من الأعلى إلى الأسفل بدءًا من 1. هذه هي الأرقام على حافة الرسم؛ ويمكنك كتابتها على اللوحة أيضًا.'],
+  tel_cins: ['Tek damarlı, yalıtkan kaplı ince tel kullanın (0,4 – 0,5 mm).', 'Use thin single-core insulated wire (0.4 – 0.5 mm).', 'استعمل سلكًا رفيعًا مفردًا معزولًا (0,4 – 0,5 mm).'],
+  tel_soy: ['Her telin iki ucundan yaklaşık 3 mm kaplama soyun. Daha fazlası açıkta kalıp komşu lehime değebilir.', 'Strip about 3 mm of insulation from both ends of each wire. More than that stays bare and can touch a neighbouring joint.', 'انزع نحو 3 mm من العازل عن طرفَي كل سلك. ما زاد يبقى مكشوفًا وقد يلامس لحامًا مجاورًا.'],
+  tel_yalitkan: ['Kaplamalı teller birbirinin üstünden geçebilir; yalnız soyulmuş uçlar başka bir yere değmemeli.', 'Insulated wires may cross over one another; only the bare ends must not touch anything else.', 'يمكن للأسلاك المعزولة أن تمرّ فوق بعضها؛ المهم ألا تلامس الأطراف المكشوفة شيئًا آخر.'],
+  tel_yuz: ['Teller lehim yüzünden çekilir. Çizim, kartı sağdan sola çevirdiğinizde gördüğünüz gibidir; sütun sayıları da bu yüzden sağdan başlar.', 'The wires run on the soldering side. The drawing shows the board as you see it after turning it over from right to left, so the column numbers start from the right.', 'تمرّ الأسلاك على وجه اللحام. الرسم يُظهر اللوحة كما تراها بعد قلبها من اليمين إلى اليسار، لذلك تبدأ أرقام الأعمدة من اليمين.'],
+  tel_kaynak: ['Dayanak: Digi-Key plaket ipuçları (yalıtkan tek damarlı tel, yakın bağlantıda parça bacağı). Tel boyları iki deliğin uzaklığından hesaplanır ve pay içerir.', 'Basis: Digi-Key perfboard tips (insulated single-core wire, part legs for close connections). Wire lengths are calculated from the distance between the two holes and include some slack.', 'المرجع: نصائح Digi-Key للوحات المثقبة (سلك مفرد معزول، وأرجل القطع للتوصيلات القريبة). تُحسب أطوال الأسلاك من المسافة بين الثقبين وفيها زيادة.'],
+  tel_adim: ['Bağlantı {n}', 'Connection {n}', 'التوصيلة {n}'],
+  tel_no: ['Bağlantı {n} / {t}', 'Connection {n} of {t}', 'التوصيلة {n} من {t}'],
+  tel_uclar: ['Şu iki noktayı birleştirin: {a} ile {b}.', 'Join these two points: {a} and {b}.', 'صِل هاتين النقطتين: {a} و{b}.'],
+  tel_kes: ['Yaklaşık {cm} cm tel kesin ve iki ucunu 3 mm soyun.', 'Cut about {cm} cm of wire and strip 3 mm at both ends.', 'اقطع نحو {cm} cm من السلك وانزع 3 mm من طرفيه.'],
+  tel_ilk: ['Bir ucunu {uc} üstündeki lehime değdirin, lehimi havyayla eritin, tel içine girince havyayı çekin.', 'Touch one end to the joint of {uc}, melt the joint with the iron and take the iron away once the wire has sunk in.', 'ألمِس بأحد الطرفين لحام {uc}، وأذِب اللحام بالكاوية، وأبعِدها حين يدخل السلك فيه.'],
+  tel_ikinci: ['Öbür ucunu aynı biçimde {uc} üstüne lehimleyin.', 'Solder the other end to {uc} in the same way.', 'الحم الطرف الآخر على {uc} بالطريقة نفسها.'],
+  tel_komsu: ['Bu iki delik yan yana: ayrı tel gerekmez. Kestiğiniz bir bacak parçasını iki lehimin arasına yatırıp iki uçtan lehimleyin.', 'These two holes are side by side: no separate wire is needed. Lay a cut-off piece of leg between the two joints and solder it at both ends.', 'هذان الثقبان متجاوران: لا حاجة إلى سلك منفصل. ضع قطعة رِجل مقصوصة بين اللحامين والحمها من الطرفين.'],
+  tel_bak: ['Hafifçe çekin: oynamamalı. Lehim yandaki deliğe taşmamış olmalı.', 'Pull it gently: it must not move. The solder must not have run onto the hole next to it.', 'اسحبها برفق: يجب ألا تتحرك. ويجب ألا يكون اللحام قد امتد إلى الثقب المجاور.'],
+  tel_sonraki: ['Bağladım, sonraki adım', 'Connected, next step', 'وصلتها، الخطوة التالية'],
+  tel_atla: ['Bu bağlantıyı şimdilik geç', 'Skip this connection for now', 'تجاوز هذه التوصيلة الآن'],
+  d_ac_plaket: ['Bacakları yazılı deliklere denk gelecek kadar açın ya da daraltın. Gövdenin dibinden zorlamayın; bacaklar birbirine değmesin.', 'Spread or narrow the legs until they match the holes given. Do not force them right at the body; the legs must not touch one another.', 'وسّع الأرجل أو ضيّقها حتى توافق الثقوب المذكورة. لا تضغط عند الجسم مباشرة؛ ويجب ألا تتلامس الأرجل.'],
+  karttaki_adi_plaket: ['Çizimdeki adı', 'Name on the drawing', 'الاسم على الرسم'],
+  olcum_tutmadi_plaket: ['Bu iki uç birkaç telle zincir gibi bağlıdır. Aradaki tellerin uçlarına bakın: kopan ya da top gibi duran lehimi yeniden ısıtın, eksik tel varsa çekin, sonra yeniden ölçün.', 'These two pads are joined by several wires like a chain. Look at the ends of the wires in between: heat broken or ball-shaped joints again, add any missing wire, then measure again.', 'هذان الطرفان موصولان بعدة أسلاك كالسلسلة. انظر إلى أطراف الأسلاك بينهما: سخّن ثانية اللحام المقطوع أو الذي يشبه الكرة، وأضف السلك الناقص، ثم قِس من جديد.'],
+  yon_katalog_plaket: ['Bu parçada bacak sırası üreticiden üreticiye değişir; görünüşünden anlaşılmaz. Çizimde 1. uç kırmızı halkayla gösterildi. Parçanın hangi bacağının 1 olduğunu katalog sayfasından (üreticinin belgesi) doğrulayın.', 'On this part the order of the legs differs from maker to maker and cannot be told from its looks. Pad 1 is shown with the red ring. Confirm from the data sheet (the maker\'s document) which leg of the part is leg 1.', 'في هذه القطعة يختلف ترتيب الأرجل من صانع إلى آخر ولا يُعرف من شكلها. الطرف الأول معلَّم بالحلقة الحمراء في الرسم. تأكد من ورقة البيانات (وثيقة الصانع) أيُّ أرجل القطعة هي الأولى.'],
+  yon_yonlu_plaket: ['Bu parçanın takma yönü önemlidir. Çizimde 1. uç kırmızı halkayla gösterildi. Plakette yol gösterecek baskı yoktur: 1. ucu parçanın üstündeki işaretten ya da katalog sayfasından bulun.', 'The fitting direction of this part matters. Pad 1 is shown with the red ring. A perforated board has no print to guide you: find leg 1 from the mark on the part or from its data sheet.', 'اتجاه تركيب هذه القطعة مهم. الطرف الأول معلَّم بالحلقة الحمراء في الرسم. لا توجد طباعة ترشدك على اللوحة المثقبة: اعرف الرِّجل الأولى من العلامة على القطعة أو من ورقة بياناتها.'],
+  yon_kesin_degil_plaket: ['Hangi ucun işaretli olduğu dosyada açıkça yazmıyor; yaygın kurala göre 1. uç varsayıldı. Şemadan ya da tasarımı yapandan doğrulayın.', 'The file does not say clearly which pad is the marked one; pad 1 was assumed by the common convention. Confirm it from the schematic or with the designer.', 'لا يذكر الملف صراحةً أيّ الأطراف هو المعلَّم؛ افتُرض الطرف الأول بحسب العرف الشائع. تأكد من المخطط أو من المصمم.'],
   // Bitiş
   bitis_baslik: ['Montaj bitti', 'Assembly finished', 'انتهى التجميع'],
   bitis_temiz: ['Bütün parçalar takıldı ve ölçümler tuttu. Kartınız hazır.', 'All parts are fitted and the measurements passed. Your board is ready.', 'رُكّبت كل القطع ونجحت القياسات. لوحتك جاهزة.'],
@@ -17739,6 +17785,7 @@ const ALET = {
   tel: `<circle cx="80" cy="66" r="42" fill="#c9ced6" stroke="#777" stroke-width="2"/><circle cx="80" cy="66" r="24" fill="#e9ecef" stroke="#888"/><circle cx="80" cy="66" r="8" fill="#555"/><path d="M118 84 C150 100 170 60 208 72" fill="none" stroke="#9aa0a6" stroke-width="4" stroke-linecap="round"/>`,
   keski: `<path d="M30 20 L104 58 L98 70 L24 34Z" fill="#c7402d" stroke="#5c170d" stroke-width="2"/><path d="M30 110 L104 72 L98 60 L24 96Z" fill="#c7402d" stroke="#5c170d" stroke-width="2"/><polygon points="100,56 170,50 176,62 104,70" fill="#b9bcc0" stroke="#666"/><polygon points="100,74 170,80 176,68 104,60" fill="#9aa0a6" stroke="#666"/><circle cx="106" cy="65" r="6" fill="#555"/>`,
   olcu: `<rect x="62" y="8" width="96" height="114" rx="10" fill="#e0a800" stroke="#7a5a00" stroke-width="2"/><rect x="74" y="18" width="72" height="30" fill="#cfe3c8" stroke="#555"/><circle cx="110" cy="80" r="20" fill="#2a2a2a"/><line x1="110" y1="80" x2="122" y2="66" stroke="#fff" stroke-width="3"/><circle cx="90" cy="112" r="4" fill="#111"/><circle cx="130" cy="112" r="4" fill="#d42a20"/><path d="M90 112 C60 128 30 110 14 60" fill="none" stroke="#111" stroke-width="3"/><path d="M130 112 C160 128 190 110 206 60" fill="none" stroke="#d42a20" stroke-width="3"/>`,
+  kablo: `<path d="M20 92 C70 20 120 120 200 40" fill="none" stroke="#1f5fd0" stroke-width="12" stroke-linecap="butt"/><path d="M20 92 L8 108 M200 40 L212 26" stroke="#c77b30" stroke-width="5" stroke-linecap="round"/>`,
   cimbiz: `<path d="M20 50 L190 62 L20 60Z" fill="#b9bcc0" stroke="#666" stroke-width="2"/><path d="M20 82 L190 66 L20 72Z" fill="#9aa0a6" stroke="#666" stroke-width="2"/>`,
   pompa: `<rect x="40" y="48" width="120" height="34" rx="8" fill="#1f5fd0" stroke="#123a80" stroke-width="2"/><rect x="160" y="58" width="34" height="14" fill="#f3f0e4" stroke="#777"/><rect x="14" y="58" width="28" height="14" fill="#2a2a2a"/><circle cx="100" cy="46" r="7" fill="#e0a800" stroke="#7a5a00"/>`,
   gozluk: `<rect x="24" y="42" width="76" height="46" rx="14" fill="#cfe9f7" fill-opacity=".7" stroke="#333" stroke-width="4"/><rect x="120" y="42" width="76" height="46" rx="14" fill="#cfe9f7" fill-opacity=".7" stroke="#333" stroke-width="4"/><path d="M100 60 Q110 52 120 60" fill="none" stroke="#333" stroke-width="4"/>`,
@@ -17821,6 +17868,18 @@ function kartCiz(kart, parcalar, s = {}) {
     c.push(`<rect x="${s2(sn.x1)}" y="${s2(sn.y1)}" width="${s2(sn.x2 - sn.x1)}" height="${s2(sn.y2 - sn.y1)}" class="k-govde-zemin"/>`);
     c.push(`<path class="k-kenar" d="${kart.kenar.map(([a, b, cc, d]) => `M${s2(X(a))} ${s2(b)}L${s2(X(cc))} ${s2(d)}`).join('')}"/>`);
   } else c.push(`<rect x="${s2(sn.x1)}" y="${s2(sn.y1)}" width="${s2(sn.x2 - sn.x1)}" height="${s2(sn.y2 - sn.y1)}" class="k-govde-zemin k-kenar"/>`);
+  // Delikli plaket: bütün delikler ve kenarda sütun / satır numaraları (numaralar parça yüzünde sol üstten sayılır)
+  const pl = kart.plaket ?? null;
+  if (pl) {
+    const a = pl.aralik, bitis = s2(pl.sutun * a + 0.2);   // pay: son deliğin noktası yuvarlamada kaybolmasın
+    for (let j = 1; j <= pl.satir; j++) for (const k of ['k-bakir', 'k-bosluk']) c.push(`<line x1="${s2(a)}" y1="${s2(j * a)}" x2="${bitis}" y2="${s2(j * a)}" class="${k}" stroke-dasharray="0 ${a}"/>`);
+  }
+  const numaralar = () => {
+    const a = pl.aralik, boy = Math.max(olcek * 2.6, 1.1), adim = g.w > 45 * a ? 5 : g.w > 20 * a ? 2 : 1;
+    const ux = Math.max(g.x, sn.x1) + boy * 0.9, uy = Math.max(g.y, sn.y1) + boy;
+    for (let i = 1; i <= pl.sutun; i++) if (i === 1 || i % adim === 0) { const x = X(i * a); if (x > ux + boy && x < g.x + g.w) c.push(`<text x="${s2(x)}" y="${s2(uy)}" font-size="${s2(boy)}" class="k-numara">${i}</text>`); }
+    for (let j = 1; j <= pl.satir; j++) if (j === 1 || j % adim === 0) { const y = j * a; if (y > uy + boy * 0.4 && y < g.y + g.h) c.push(`<text x="${s2(ux)}" y="${s2(y + boy * 0.35)}" font-size="${s2(boy)}" class="k-numara">${j}</text>`); }
+  };
   const ucCiz = (u, sinif) => {
     const r = Math.max(0.5, Math.min(u.en || 1, u.boy || 1) / 2);
     if (u.delikli && (u.bicim === 'rect' || u.bicim === 'roundrect')) { const k = Math.max(u.en, u.boy, 1); return `<rect x="${s2(X(u.x) - k / 2)}" y="${s2(u.y - k / 2)}" width="${s2(k)}" height="${s2(k)}" rx="${s2(k * 0.08)}" class="${sinif}"/><circle cx="${s2(X(u.x))}" cy="${s2(u.y)}" r="${s2(Math.max(r * 0.45, 0.25))}" class="k-delik"/>`; }
@@ -17853,6 +17912,9 @@ function kartCiz(kart, parcalar, s = {}) {
     }
     c.push(`<text x="${s2(kx + w / 2)}" y="${s2(k.y2 + Math.max(olcek * 4.2, 2))}" font-size="${s2(Math.max(olcek * 3.6, 1.5))}" class="k-aktif-ad">${kacir(aktif.ref)}</text>`);
   }
+  // Plakette teller: çekilmiş olanlar soluk, sıradaki parlak
+  for (const w of s.teller ?? []) c.push(`<line x1="${s2(X(w.a.x))}" y1="${s2(w.a.y)}" x2="${s2(X(w.b.x))}" y2="${s2(w.b.y)}" class="${w.sirada ? 'k-tel-sirada' : 'k-tel'}"/>`);
+  if (pl) numaralar();
   // Ölçüm noktaları
   (s.noktalar ?? []).forEach((n, i) => {
     const r = Math.max(olcek * 2.4, 1.3);
@@ -17864,6 +17926,183 @@ function kartCiz(kart, parcalar, s = {}) {
 }
 
 return { kartCiz, parcaKutusu, sinirlar };
+})();
+
+// ===== rehber/plaket.mjs
+__m["rehber/plaket.mjs"] = (function () {
+// Delikli plaket: baskılı kart tasarımındaki parçaları 2,54 mm aralıklı deliklere yerleştirir ve bağlantı listesini
+// lehim yüzünden çekilecek yalıtkan tellere çevirir. Hazır yol olmadığı için her bağlantı bir teldir.
+// Sonuç kullanıcıya verilmeden önce plaketiDenetle() ile bağlantı listesine karşı ayrıca denetlenir.
+const { parcaKutusu } = __m["rehber/kart_cizim.mjs"];
+const { sadeAd, toprakMi, beslemeMi, gerilimOlcumleri, enerjiOncesiOlcumleri } = __m["rehber/sira.mjs"];
+
+const ARALIK = 2.54;          // mm, delikler arası
+const SERT_SAPMA = 0.4;       // mm; bacağı bükülmeden deliğe girebileceği en büyük kayma (delik payı)
+const BUKME_SAPMASI = 1.6;    // mm; ince telli bacağın bükülerek karşılayabileceği kayma
+const KENAR = 2;              // parçaların çevresinde boş bırakılan delik sırası
+const EN_COK_ARAMA = 80;      // boş yer ararken bakılan en uzak halka (delik)
+const OBEK_TEL = 6;           // yaklaşık kaç telde bir ölçüm yapılacağı
+const BACAGI_BUKULEN = new Set(['direnc', 'diyot', 'led', 'kond_seramik', 'kond_elektrolitik', 'kond_tantal', 'transistor', 'duzenleyici', 'kristal', 'bobin']);
+
+const yuvarla = (v) => { const r = Math.round(v); return r === 0 ? 0 : r; };
+const farkli = (ofs) => new Set(ofs.map((o) => o.join())).size === ofs.length;
+
+/** Uçların ilk uca göre delik kaymaları; plakete girmiyorsa null. */
+function delikKaymalari(p, uclar) {
+  const [o] = uclar, ham = uclar.map((u) => [u.x - o.x, u.y - o.y]);
+  // 90°'nin katı olmayan açıyla konmuş parça düzeltilerek denenir
+  const fark = ((((p.aci || 0) % 90) + 90) % 90) * Math.PI / 180;
+  let en = null;
+  for (const a of fark ? [0, fark, -fark] : [0]) {
+    const d = ham.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+    const ofs = d.map(([x, y]) => [yuvarla(x / ARALIK), yuvarla(y / ARALIK)]);
+    const sapma = Math.max(...d.map(([x, y], i) => Math.hypot(x - ofs[i][0] * ARALIK, y - ofs[i][1] * ARALIK)));
+    if (farkli(ofs) && (!en || sapma < en.sapma)) en = { ofs, sapma };
+  }
+  if (en && en.sapma <= SERT_SAPMA) return { ofs: en.ofs, bukulur: false };
+  if (!BACAGI_BUKULEN.has(p.sinif) || uclar.length < 2 || uclar.length > 3) return null;
+  // İki – üç ince bacak: ilkinden sonuncusuna giden doğrultuda, sırası korunarak ayrı deliklere açılır
+  const son = ham.at(-1), yatay = Math.abs(son[0]) >= Math.abs(son[1]), yon = Math.sign(yatay ? son[0] : son[1]) || 1;
+  const izdusum = ham.map((h) => (yatay ? h[0] : h[1]) * yon), boy = Math.hypot(son[0], son[1]);
+  if (izdusum.some((v, i) => i && v <= izdusum[i - 1] + 0.1)) return null;
+  const olcek = uclar.length === 2 ? boy / (izdusum[1] || 1) : 1, sira = [0];
+  for (let i = 1; i < izdusum.length; i++) sira.push(Math.max(sira[i - 1] + 1, Math.round(izdusum[i] * olcek / ARALIK)));
+  const artik = sira.map((k, i) => k * ARALIK - izdusum[i] * olcek), orta = (Math.max(...artik) + Math.min(...artik)) / 2;
+  if (Math.max(...artik.map((v) => Math.abs(v - orta))) > BUKME_SAPMASI) return null;
+  return { ofs: sira.map((k) => { const v = k ? k * yon : 0; return yatay ? [v, 0] : [0, v]; }), bukulur: true };
+}
+
+function parcaHazirla(p, kilif) {
+  if (p.montaj === 'yuzey' || p.uclar.some((u) => !u.delikli)) return { neden: 'yuzey' };
+  // Bakırsız delik: soğutuculu gövdede vida deliğidir (parça dik de durur), ötekilerde plakete girmeyen sabitleme pimi
+  if (p.sinif !== 'duzenleyici' && p.sinif !== 'transistor' && kilif?.uclar.some((u) => u.tur !== 'smd' && u.tur !== 'thru_hole')) return { neden: 'delik' };
+  // Alt yüze takılan parça plakette üstten takılır: konumu aynadaki gibi çevrilir
+  const e = p.yuz === 'alt' ? -1 : 1, uclar = p.uclar.map((u) => ({ ...u, x: u.x * e }));
+  const d = delikKaymalari({ ...p, aci: (p.aci || 0) * e }, uclar);
+  if (!d) return { neden: 'aralik' };
+  const k = parcaKutusu(p), orta = [uclar.reduce((t, u) => t + u.x, 0) / uclar.length, uclar.reduce((t, u) => t + u.y, 0) / uclar.length];
+  const kx = e < 0 ? [-k.x2, -k.x1] : [k.x1, k.x2];
+  const dOrta = [d.ofs.reduce((t, o) => t + o[0], 0) / d.ofs.length, d.ofs.reduce((t, o) => t + o[1], 0) / d.ofs.length];
+  // Gövde sınırı uçların ortasına göre taşınır, bütün delikleri de içine alacak kadar genişletilir (delik birimi)
+  const xs = d.ofs.map((o) => o[0]), ys = d.ofs.map((o) => o[1]), pay = 0.4;
+  const govde = { x1: Math.min(dOrta[0] + (kx[0] - orta[0]) / ARALIK, Math.min(...xs) - pay), x2: Math.max(dOrta[0] + (kx[1] - orta[0]) / ARALIK, Math.max(...xs) + pay), y1: Math.min(dOrta[1] + (k.y1 - orta[1]) / ARALIK, Math.min(...ys) - pay), y2: Math.max(dOrta[1] + (k.y2 - orta[1]) / ARALIK, Math.max(...ys) + pay) };
+  return { p, uclar, ...d, govde, hedef: [yuvarla(orta[0] / ARALIK - dOrta[0]), yuvarla(orta[1] / ARALIK - dOrta[1])] };
+}
+
+const cakisir = (a, b) => a.x1 < b.x2 - 1e-6 && b.x1 < a.x2 - 1e-6 && a.y1 < b.y2 - 1e-6 && b.y1 < a.y2 - 1e-6;
+const tasi = (g, [x, y]) => ({ x1: g.x1 + x, x2: g.x2 + x, y1: g.y1 + y, y2: g.y2 + y });
+function* halkalar(hx, hy) {
+  yield [hx, hy];
+  for (let r = 1; r <= EN_COK_ARAMA; r++) {
+    const l = [];
+    for (let i = -r; i <= r; i++) l.push([hx + i, hy - r], [hx + i, hy + r]);
+    for (let i = -r + 1; i < r; i++) l.push([hx - r, hy + i], [hx + r, hy + i]);
+    l.sort((a, b) => Math.hypot(a[0] - hx, a[1] - hy) - Math.hypot(b[0] - hx, b[1] - hy) || a[1] - b[1] || a[0] - b[0]);
+    yield* l;
+  }
+}
+
+/** Bir hattın uçlarını tek zincire dizer: her uçta en çok iki tel olur, zincirin iki ucu ölçülünce hepsi sınanmış olur. */
+function zincir(uclar) {
+  const n = uclar.length, kenarlar = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) kenarlar.push([Math.hypot(uclar[i].sutun - uclar[j].sutun, uclar[i].satir - uclar[j].satir), i, j]);
+  kenarlar.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  const kok = uclar.map((_, i) => i), bul = (i) => { while (kok[i] !== i) i = kok[i] = kok[kok[i]]; return i; };
+  const komsu = uclar.map(() => []);
+  for (const [, i, j] of kenarlar) {
+    if (komsu[i].length > 1 || komsu[j].length > 1 || bul(i) === bul(j)) continue;
+    kok[bul(i)] = bul(j); komsu[i].push(j); komsu[j].push(i);
+  }
+  const yol = [komsu.findIndex((k) => k.length === 1)];
+  for (let once = -1; yol.length < n;) { const s = yol.at(-1), sonraki = komsu[s].find((k) => k !== once); once = s; yol.push(sonraki); }
+  return yol.map((i) => uclar[i]);
+}
+
+const ucBilgisi = (p, u) => ({ ref: p.ref, no: u.no, x: u.x, y: u.y, sutun: u.sutun, satir: u.satir });
+function telleriCikar(parcalar) {
+  const hatlar = new Map();
+  for (const p of parcalar) for (const u of p.uclar) if (u.hat) { if (!hatlar.has(u.hat)) hatlar.set(u.hat, []); hatlar.get(u.hat).push(ucBilgisi(p, u)); }
+  const onem = (h) => (toprakMi(h) ? 0 : beslemeMi(h) ? 1 : 2), teller = [];
+  for (const hat of [...hatlar.keys()].filter((h) => hatlar.get(h).length > 1).sort((a, b) => onem(a) - onem(b) || sadeAd(a).localeCompare(sadeAd(b), 'en', { numeric: true }))) {
+    const y = zincir(hatlar.get(hat));
+    for (let i = 0; i + 1 < y.length; i++) {
+      const delik = Math.hypot(y[i].sutun - y[i + 1].sutun, y[i].satir - y[i + 1].satir), mm = delik * ARALIK;
+      // Kesim boyu: aradaki uzaklık + dolanma payı (beşte bir) + soyulacak iki uç ve bükülme (10 mm), yarım santime yuvarlanır
+      teller.push({ no: teller.length + 1, hat, a: y[i], b: y[i + 1], mm, kesim: Math.ceil((mm * 1.2 + 10) / 5) * 0.5, komsu: delik < 1.01, son: i + 2 === y.length ? { a: y[0], b: y.at(-1) } : null });
+    }
+  }
+  return teller;
+}
+
+/** Yerleşimi ve telleri tasarımın bağlantı listesine karşı baştan denetler. Boş liste: her şey tutuyor. */
+function plaketiDenetle(asil, yeni, teller, sutun, satir) {
+  const hatalar = [], delikler = new Map(), kok = new Map();
+  const bul = (a) => { while (kok.get(a) !== a) a = kok.get(a); return a; };
+  const anahtar = (u) => `${u.sutun},${u.satir}`, hatOf = new Map();
+  if (asil.length !== yeni.length) hatalar.push('parca sayisi');
+  asil.forEach((p, i) => {
+    const q = yeni[i];
+    if (!q || q.ref !== p.ref || q.uclar.length !== p.uclar.length || q.uclar.some((u, j) => u.no !== p.uclar[j].no || u.hat !== p.uclar[j].hat)) { hatalar.push(`uclar ${p.ref}`); return; }
+    for (const u of q.uclar) {
+      const a = anahtar(u);
+      if (delikler.has(a)) hatalar.push(`ayni delik ${a}`);
+      if (u.sutun < 1 || u.satir < 1 || u.sutun > sutun || u.satir > satir) hatalar.push(`tasma ${a}`);
+      delikler.set(a, q.ref); hatOf.set(a, u.hat); kok.set(a, a);
+    }
+  });
+  for (const t of teller) {
+    const a = anahtar(t.a), b = anahtar(t.b);
+    if (!hatOf.has(a) || !hatOf.has(b) || hatOf.get(a) !== t.hat || hatOf.get(b) !== t.hat || !t.hat) { hatalar.push(`tel ${t.no}`); continue; }
+    kok.set(bul(a), bul(b));
+  }
+  const obek = new Map();
+  for (const [a, hat] of hatOf) if (hat) { const k = bul(a); if (obek.has(hat) && obek.get(hat) !== k) hatalar.push(`kopuk ${hat}`); obek.set(hat, k); }
+  return hatalar;
+}
+
+/**
+ * @returns {{ uygun:false, sigmayan:{ref,neden}[], tehlikeli:string[] } | { uygun:true, kart, plan }}
+ */
+function plaketKur(kart, plan, enCokGerilim) {
+  const tehlikeli = gerilimOlcumleri(plan.parcalar, enCokGerilim).tehlikeli;
+  const hazir = plan.parcalar.map((p) => ({ ref: p.ref, ...parcaHazirla(p, kart.kiliflar.find((k) => k.ref === p.ref && Math.abs(k.x - p.x) < 1e-6 && Math.abs(k.y - p.y) < 1e-6)) }));
+  const sigmayan = hazir.filter((h) => h.neden).map(({ ref, neden }) => ({ ref, neden }));
+  if (tehlikeli.length || sigmayan.length) return { uygun: false, sigmayan, tehlikeli };
+  const alan = (g) => (g.x2 - g.x1) * (g.y2 - g.y1), konan = [];
+  for (const h of hazir.slice().sort((a, b) => alan(b.govde) - alan(a.govde) || a.ref.localeCompare(b.ref, 'en', { numeric: true }))) {
+    for (const yer of halkalar(...h.hedef)) { const g = tasi(h.govde, yer); if (!konan.some((k) => cakisir(k, g))) { h.yer = yer; konan.push(g); break; } }
+    if (!h.yer) return { uygun: false, sigmayan: [{ ref: h.ref, neden: 'yer' }], tehlikeli: [] };
+  }
+  const enSol = Math.min(...konan.map((k) => Math.floor(k.x1))), enUst = Math.min(...konan.map((k) => Math.floor(k.y1)));
+  const kay = [KENAR + 1 - enSol, KENAR + 1 - enUst];   // delikler 1'den sayılır
+  const sutun = Math.max(...konan.map((k) => Math.ceil(k.x2))) + kay[0] + KENAR, satir = Math.max(...konan.map((k) => Math.ceil(k.y2))) + kay[1] + KENAR;
+  const mm = (d) => d * ARALIK;
+  const parcalar = hazir.map((h) => {
+    const [x, y] = [h.yer[0] + kay[0], h.yer[1] + kay[1]], g = tasi(h.govde, [x, y]);
+    const [x1, y1, x2, y2] = [g.x1, g.y1, g.x2, g.y2].map(mm);
+    return { ...h.p, x: mm(x), y: mm(y), aci: 0, yuz: 'ust', kareUc: false, bukulur: h.bukulur, avlu: { 'F.CrtYd': [[x1, y1, x2, y1], [x2, y1, x2, y2], [x2, y2, x1, y2], [x1, y2, x1, y1]] },
+      uclar: h.uclar.map((u, i) => ({ ...u, sutun: x + h.ofs[i][0], satir: y + h.ofs[i][1], x: mm(x + h.ofs[i][0]), y: mm(y + h.ofs[i][1]), en: 1.9, boy: 1.9, aci: 0, bicim: 'circle' })) };
+  });
+  const teller = telleriCikar(parcalar), hatalar = plaketiDenetle(plan.parcalar, parcalar, teller, sutun, satir);
+  if (hatalar.length) throw new Error(`plaket: ${hatalar.slice(0, 3).join('; ')}`);
+  const [X2, Y2] = [mm(sutun + 1), mm(satir + 1)];
+  const sanal = { kenar: [[0, 0, X2, 0], [X2, 0, X2, Y2], [X2, Y2, 0, Y2], [0, Y2, 0, 0]], kiliflar: [], plaket: { sutun, satir, aralik: ARALIK } };
+
+  const adimlar = [{ tur: 'asama', asama: 5 }];
+  parcalar.forEach((parca, i) => adimlar.push({ tur: 'parca', parca, sira: i + 1 }));
+  if (teller.length) adimlar.push({ tur: 'asama', asama: 6 });
+  let olcumler = [], sayac = 0;
+  teller.forEach((tel, i) => {
+    adimlar.push({ tur: 'tel', tel }); sayac++;
+    if (tel.son) olcumler.push({ tur: 'ayni_hat', hat: tel.hat, a: tel.son.a, b: tel.son.b });
+    if (tel.son && (sayac >= OBEK_TEL || i === teller.length - 1)) { adimlar.push({ tur: 'olcum', olcumler, asama: 6 }); olcumler = []; sayac = 0; }
+  });
+  const enerji = enerjiOncesiOlcumleri(parcalar), g = gerilimOlcumleri(parcalar, enCokGerilim);
+  adimlar.push({ tur: 'enerji', olcumler: enerji.olcumler, toprak: enerji.toprak }, { tur: 'gerilim', olcumler: g.olcumler, tehlikeli: g.tehlikeli, toprak: g.toprak }, { tur: 'bitis' });
+  return { uygun: true, kart: sanal, plan: { ...plan, parcalar, adimlar, enerji, teller, sayilar: { ...plan.sayilar, tel: teller.length } } };
+}
+
+return { plaketKur, plaketiDenetle, delikKaymalari, ARALIK };
 })();
 
 // ===== rehber/foto.mjs
@@ -18002,15 +18241,16 @@ return { kitapliktaBul, ucAnlami };
 // ===== rehber/ana.mjs
 __m["rehber/ana.mjs"] = (function () {
 // Arayüz: karşılama → denetim → hazırlık → adımlar (parça, ara ölçüm, enerji öncesi ölçüm) → bitiş.
-const { t, dil, dilAyarla, DILLER, DIL_ADI } = __m["rehber/dil.mjs"];
+const { M, t, dil, dilAyarla, DILLER, DIL_ADI } = __m["rehber/dil.mjs"];
 const { planKur, parcaListesi, kartKimligi, sadeAd } = __m["rehber/sira.mjs"];
 const { direncOku, kondansatorOku, direncYaz, kondansatorYaz, direncBantlari, kondansatorKodu } = __m["rehber/deger.mjs"];
 const { parcaResmi, aletResmi, lehimResmi, kartTuruResmi, RENK } = __m["rehber/resim.mjs"];
 const { kartCiz, parcaKutusu } = __m["rehber/kart_cizim.mjs"];
+const { plaketKur } = __m["rehber/plaket.mjs"];
 const { kitapliktaBul, ucAnlami } = __m["rehber/kitaplik_bilgi.mjs"];
 const { dayanakUclari, donusumBul, enBuyukSapma, fotoCiz } = __m["rehber/foto.mjs"];
 
-const SURUM = '1.3.0';
+const SURUM = '1.4.0';
 const EN_COK_GERILIM = 30;   // V; ölçü aletleri bu değerden başlayarak tehlike uyarısı verir (Fluke kılavuzu)
 const $ = (id) => document.getElementById(id);
 function el(ad, ozellik = {}, ...cocuklar) {
@@ -18030,6 +18270,7 @@ const durum = {
   onay: false, tel: 'bilinmiyor',
   adimNo: 0, bitenler: new Set(), gecilenler: new Set(), olcum: {}, yonOnay: new Set(),
   gorunum: 'takma', yakin: true, kayitli: null,
+  asil: null, plaketSorun: null,
   guncelleme: null, foto: null, fotoGoster: false, fotoDonus: 'hazirlik', sihirbaz: null,
 };
 
@@ -18046,6 +18287,13 @@ function kaydiYukle(k) {
   durum.bitenler = new Set(k.bitenler ?? []); durum.gecilenler = new Set(k.gecilenler ?? []); durum.olcum = k.olcum ?? {}; durum.yonOnay = new Set(k.yonOnay ?? []);
   if (k.tel) durum.tel = k.tel;
 }
+
+// Delikli plakette bazı metinler değişir (üstünde baskı yoktur, bağlantılar teldir): varsa "_plaket" ekli metin kullanılır.
+const plaketMi = () => !!durum.kart?.plaket;
+const tk = (a, d) => t(plaketMi() && M[`${a}_plaket`] ? `${a}_plaket` : a, d);
+const delikAdi = (u) => t('delik_adi', { s: u.sutun, r: u.satir });
+const telAnahtari = (w) => `tel:${w.no}`;
+const cekilenTeller = () => (durum.plan.teller ?? []).filter((w) => durum.bitenler.has(telAnahtari(w)));
 
 // ------------------------------------------------------------------ parça bilgisi metinleri
 const sinifAdi = (p) => t(`s_${p.sinif}`);
@@ -18084,8 +18332,8 @@ function isaretSatirlari(p, b) {
 function yonMetni(p) {
   const k = p.kutup;
   if (k.tur === 'yok') return null;
-  if (k.tur === 'katalog') return t('yon_katalog');
-  if (k.tur === 'yonlu') return t('yon_yonlu');
+  if (k.tur === 'katalog') return tk('yon_katalog');
+  if (k.tur === 'yonlu') return tk('yon_yonlu');
   if (p.sinif === 'diyot') return t('yon_diyot');
   if (p.sinif === 'led') return t(p.montaj === 'yuzey' ? 'yon_led_yuzey' : 'yon_led');
   if (p.sinif === 'kond_elektrolitik') return t('yon_elektrolitik');
@@ -18099,7 +18347,7 @@ function yapilacaklar(p) {
   const s = [];
   if (p.montaj === 'delikli') {
     s.push(t(p.yuz === 'alt' ? 'd_tak_alt' : 'd_tak', { ad: p.ref }));
-    if (p.sinif === 'direnc' || p.sinif === 'diyot') s.push(t('d_buk'));
+    if (p.bukulur) s.push(t('d_ac_plaket')); else if (p.sinif === 'direnc' || p.sinif === 'diyot') s.push(t('d_buk'));
     if (p.ucSayisi > 4) s.push(t('d_cevir_tut'), t('d_kose')); else s.push(t('d_cevir'), t('d_lehimle'));
     if (ISIYA_DUYARLI.has(p.sinif)) s.push(t('d_isi'));
     s.push(p.ucSayisi > 4 || ['baglanti', 'dugme', 'role'].includes(p.sinif) ? t('d_kesme') : t('d_kes'));
@@ -18165,10 +18413,10 @@ function girisCiz() {
     durum.kartTuru === 'delikli' ? el('p', { class: 'not' }, t('delikli_not')) : null,
     durum.kartTuru ? el('section', { class: 'bolum' },
       el('div', { class: 'dugmeler' },
-        durum.kartTuru === 'hazir' ? el('button', { type: 'button', class: 'dugme ana', onclick: klasorSec }, t('ac_klasor')) : null,
-        durum.kartTuru === 'hazir' ? el('button', { type: 'button', class: 'dugme', onclick: () => $('dosya-girdi').click() }, t('ac_dosya')) : null,
-        el('button', { type: 'button', class: durum.kartTuru === 'hazir' ? 'dugme' : 'dugme ana', onclick: ornekAc }, t('ac_ornek'))),
-      durum.kartTuru === 'hazir' ? el('p', { class: 'ince' }, t('ac_not')) : null) : null,
+        el('button', { type: 'button', class: 'dugme ana', onclick: klasorSec }, t('ac_klasor')),
+        el('button', { type: 'button', class: 'dugme', onclick: () => $('dosya-girdi').click() }, t('ac_dosya')),
+        el('button', { type: 'button', class: 'dugme', onclick: ornekAc }, t('ac_ornek'))),
+      el('p', { class: 'ince' }, t('ac_not'))) : null,
   ];
 }
 
@@ -18182,19 +18430,39 @@ function denetimCiz() {
     o.uyari ? el('p', {}, t('denetim_uyari', { n: o.uyari })) : null,
     !o.sema ? el('p', { class: 'ince' }, t('denetim_yalniz_kart')) : null,
     ...durum.notlar.map((n) => el('p', { class: 'ince' }, n)),
-    el('div', { class: 'dugmeler' }, el('button', { type: 'button', class: 'dugme ana', id: 'denetim-devam', disabled: o.hata > 0 && !durum.onay, onclick: () => ekranaGec('hazirlik') }, t('devam'))));
+    durum.plaketSorun ? plaketSorunuCiz() : null,
+    el('div', { class: 'dugmeler' }, el('button', { type: 'button', class: 'dugme ana', id: 'denetim-devam', disabled: o.hata > 0 && !durum.onay, onclick: () => { if (durum.plaketSorun) hazirKartaGec(); ekranaGec('hazirlik'); } }, t(durum.plaketSorun ? 'plaket_hazir_gec' : 'devam'))));
+}
+
+function plaketSorunuCiz() {
+  const { sigmayan, tehlikeli } = durum.plaketSorun, neden = (n) => sigmayan.filter((x) => x.neden === n).map((x) => x.ref);
+  return el('div', { class: 'kutu uyari' }, el('p', { class: 'kutu-baslik' }, t('plaket_olmaz')),
+    tehlikeli.length ? el('p', {}, t('plaket_tehlikeli', { hatlar: tehlikeli.join(', ') })) : null,
+    ...['yuzey', 'aralik', 'delik', 'yer'].map((n) => [n, neden(n)]).filter(([, l]) => l.length).map(([n, l]) => el('p', {}, t(`plaket_neden_${n}`, { adlar: l.slice(0, 20).join(', ') + (l.length > 20 ? ` … (${l.length})` : '') }))));
+}
+/** Plakete kurulamayan tasarım, istenirse hazır kart olarak sürdürülür. */
+function hazirKartaGec() { durum.kartTuru = 'hazir'; planiSec(); }
+/** Seçilen kart türüne göre çizilecek kartı ve planı kurar. */
+function planiSec() {
+  const { kart, plan } = durum.asil, r = durum.kartTuru === 'delikli' ? plaketKur(kart, plan, EN_COK_GERILIM) : null;
+  Object.assign(durum, r?.uygun ? { kart: r.kart, plan: r.plan, plaketSorun: null } : { kart, plan, plaketSorun: r });
+  durum.kimlik = kartKimligi(durum.plan.parcalar);
+  durum.kayitli = depoOku(kayitAnahtari());
+  if (durum.kayitli?.tel) durum.tel = durum.kayitli.tel;
 }
 
 function hazirlikCiz() {
   const pl = durum.plan, sy = pl.sayilar;
   const telSecenek = (deger, baslik, acik) => el('label', { class: 'secenek' }, el('input', { type: 'radio', name: 'tel', value: deger, checked: durum.tel === deger, onchange: () => { durum.tel = deger; kaydet(); ciz(); } }), el('span', {}, el('strong', {}, baslik), acik ? el('small', {}, acik) : null));
   const yuzeyVar = sy.yuzey > 0;
-  const aletler = ['havya', 'tel', 'keski', 'olcu', ...(yuzeyVar ? ['cimbiz'] : []), 'sunger', 'pompa', 'gozluk'];
-  const liste = parcaListesi(pl.parcalar).map((o) => { const p = o.ornek, b = degerBilgisi(p); return el('li', { class: 'parca-satir' }, cizim(parcaResmi(p, b)), el('div', {}, el('p', { class: 'parca-ad' }, `${sinifAdi(p)}${b.yazi ? ` ${b.yazi}` : ''}`, el('span', { class: 'adet' }, t('adet', { n: o.adlar.length }))), el('p', { class: 'ince' }, `${t('karttaki_adi')}: ${o.adlar.join(', ')}`), ...isaretSatirlari(p, b))); });
+  const aletler = ['havya', 'tel', 'keski', 'olcu', ...(yuzeyVar ? ['cimbiz'] : []), ...(plaketMi() ? ['kablo'] : []), 'sunger', 'pompa', 'gozluk'];
+  const liste = parcaListesi(pl.parcalar).map((o) => { const p = o.ornek, b = degerBilgisi(p); return el('li', { class: 'parca-satir' }, cizim(parcaResmi(p, b)), el('div', {}, el('p', { class: 'parca-ad' }, `${sinifAdi(p)}${b.yazi ? ` ${b.yazi}` : ''}`, el('span', { class: 'adet' }, t('adet', { n: o.adlar.length }))), el('p', { class: 'ince' }, `${tk('karttaki_adi')}: ${o.adlar.join(', ')}`), ...isaretSatirlari(p, b))); });
   const k = durum.kayitli;
   return [
     el('section', { class: 'bolum' }, el('h2', {}, t('hazirlik_baslik')),
       el('p', {}, t('ozet_parca', { n: sy.parca, d: sy.delikli, y: sy.yuzey, k: sy.kutuplu })),
+      ...(plaketMi() ? [el('div', { class: 'kutu' }, el('p', { class: 'kutu-baslik' }, t('plaket_ozet_baslik')), el('p', {}, t('plaket_ozet', { s: durum.kart.plaket.sutun, r: durum.kart.plaket.satir, en: santim(durum.kart.plaket.sutun + 1), boy: santim(durum.kart.plaket.satir + 1), n: sy.tel })), el('p', {}, t('plaket_denetlendi')), el('p', { class: 'ince' }, t('plaket_sinir'))),
+        cizim(kartCiz(durum.kart, pl.parcalar, { yuz: 'ust' }), 'kart-resim')] : []),
       sy.zor ? el('p', { class: 'uyari-yazi' }, t('ozet_zor', { n: sy.zor })) : null,
       pl.atlanan.length ? el('p', { class: 'ince' }, t('ozet_takilmaz', { n: pl.atlanan.length, adlar: pl.atlanan.map((p) => p.ref).join(', ') })) : null),
     el('section', { class: 'bolum' }, el('h3', {}, t('tel_soru')),
@@ -18205,7 +18473,7 @@ function hazirlikCiz() {
     el('section', { class: 'bolum' }, el('h3', {}, t('ders_baslik')), el('ol', { class: 'madde' }, [1, 2, 3, 4].map((i) => el('li', {}, t(`ders_${i}`)))), el('p', { class: 'ince' }, t('ders_kaynak')),
       el('ul', { class: 'lehimler' }, ['iyi', 'az', 'top', 'kopru'].map((l) => el('li', { class: l === 'iyi' ? 'iyi' : 'kotu' }, cizim(lehimResmi(l)), el('strong', {}, t(`lehim_${l}`)), el('span', {}, t(`lehim_${l}_acik`)))))),
     el('section', { class: 'bolum' }, el('h3', {}, t('liste_baslik')), el('p', {}, t('liste_acik')), el('ul', { class: 'parca-liste' }, liste)),
-    el('section', { class: 'bolum' }, el('h3', {}, t('foto_baslik')), el('p', {}, t('foto_acik')), el('div', { class: 'dugmeler' }, el('button', { type: 'button', class: 'dugme', onclick: () => fotoBaslat('hazirlik') }, t('foto_ekle')))),
+    plaketMi() ? null : el('section', { class: 'bolum' }, el('h3', {}, t('foto_baslik')), el('p', {}, t('foto_acik')), el('div', { class: 'dugmeler' }, el('button', { type: 'button', class: 'dugme', onclick: () => fotoBaslat('hazirlik') }, t('foto_ekle')))),
     el('section', { class: 'bolum yapisik' },
       k && k.adimNo > 0 ? el('p', {}, t('kaldigin_yer', { n: k.adimNo + 1 })) : null,
       el('div', { class: 'dugmeler' },
@@ -18217,18 +18485,21 @@ function hazirlikCiz() {
 
 // ------------------------------------------------------------------ adımlar
 const adim = () => durum.plan.adimlar[durum.adimNo];
-function git(no) { durum.adimNo = Math.min(Math.max(0, no), durum.plan.adimlar.length - 1); durum.gorunum = 'takma'; kaydet(); ekranaGec('adim'); }
+const santim = (delik) => String(Math.ceil(delik * 2.54) / 10).replace('.', dil() === 'en' ? '.' : ',');
+function git(no) { durum.adimNo = Math.min(Math.max(0, no), durum.plan.adimlar.length - 1); durum.gorunum = adim().tur === 'tel' ? 'lehim' : 'takma'; kaydet(); ekranaGec('adim'); }
 const olcumAnahtari = (adimNo, i) => `${adimNo}:${i}`;
-const ucAdi = (u) => t('uc_adi', { ad: u.ref, no: u.no });
+const ucAdi = (u) => t('uc_adi', { ad: u.ref, no: u.no }) + (u.sutun ? ` (${delikAdi(u)})` : '');
+const isSayisi = () => durum.plan.sayilar.parca + (durum.plan.sayilar.tel ?? 0);
 function ilerleme() {
-  const tum = durum.plan.sayilar.parca, biten = durum.bitenler.size;
+  const tum = isSayisi(), biten = durum.bitenler.size;
   return el('div', { class: 'ilerleme' }, el('progress', { max: String(tum), value: String(biten), 'aria-label': t('adimlar') }), el('span', {}, `${biten} / ${tum}`));
 }
+const isAnahtari = (a) => (a.tur === 'parca' ? a.parca.ref : a.tur === 'tel' ? telAnahtari(a.tel) : null);
 function adimListesi() {
-  const ad = (a, i) => (a.tur === 'parca' ? `${a.sira}. ${a.parca.ref} · ${sinifAdi(a.parca)}` : a.tur === 'asama' ? t(`asama_${a.asama}`) : a.tur === 'olcum' ? t('olcum_baslik') : a.tur === 'enerji' ? t('enerji_baslik') : a.tur === 'gerilim' ? t('gerilim_baslik') : t('bitis_baslik'));
+  const ad = (a, i) => (a.tur === 'parca' ? `${a.sira}. ${a.parca.ref} · ${sinifAdi(a.parca)}` : a.tur === 'tel' ? `${t('tel_adim', { n: a.tel.no })} · ${sadeAd(a.tel.hat)}` : a.tur === 'asama' ? t(`asama_${a.asama}`) : a.tur === 'olcum' ? t('olcum_baslik') : a.tur === 'enerji' ? t('enerji_baslik') : a.tur === 'gerilim' ? t('gerilim_baslik') : t('bitis_baslik'));
   return el('details', { class: 'adim-liste' }, el('summary', {}, t('adimlar')),
-    el('ol', {}, durum.plan.adimlar.map((a, i) => el('li', { class: a.tur === 'parca' ? '' : 'ara' }, el('button', { type: 'button', class: 'baglanti', 'aria-current': i === durum.adimNo ? 'step' : null, onclick: () => git(i) }, ad(a, i)),
-      a.tur === 'parca' && durum.bitenler.has(a.parca.ref) ? el('span', { class: 'rozet iyi' }, t('bitti_isareti')) : null, a.tur === 'parca' && durum.gecilenler.has(a.parca.ref) ? el('span', { class: 'rozet' }, t('gecildi_isareti')) : null))));
+    el('ol', {}, durum.plan.adimlar.map((a, i) => el('li', { class: a.tur === 'parca' || a.tur === 'tel' ? '' : 'ara' }, el('button', { type: 'button', class: 'baglanti', 'aria-current': i === durum.adimNo ? 'step' : null, onclick: () => git(i) }, ad(a, i)),
+      durum.bitenler.has(isAnahtari(a)) ? el('span', { class: 'rozet iyi' }, t('bitti_isareti')) : null, durum.gecilenler.has(isAnahtari(a)) ? el('span', { class: 'rozet' }, t('gecildi_isareti')) : null))));
 }
 function kartGorunumu(secenek, altNot = true) {
   const kutu = el('div', { class: 'kart-kutu' });
@@ -18240,9 +18511,9 @@ function kartGorunumu(secenek, altNot = true) {
         ...(secenek.cifteYuz ? [['takma', t('gorunum_takma')], ['lehim', t('gorunum_lehim')]].map(([g, ad]) => el('button', { type: 'button', class: 'dugme ince', 'aria-pressed': String(durum.gorunum === g), onclick: () => { durum.gorunum = g; yenile(); } }, ad)) : []),
         el('button', { type: 'button', class: 'dugme ince', onclick: () => { durum.yakin = !durum.yakin; yenile(); } }, durum.yakin ? t('gorunum_butun') : t('gorunum_yakin')),
         durum.foto ? el('button', { type: 'button', class: 'dugme ince', 'aria-pressed': String(durum.fotoGoster), onclick: () => { durum.fotoGoster = !durum.fotoGoster; yenile(); } }, durum.fotoGoster ? t('cizim_goster') : t('foto_goster'))
-          : el('button', { type: 'button', class: 'dugme ince', onclick: () => fotoBaslat(durum.ekran) }, t('foto_ekle'))),
+          : plaketMi() ? '' : el('button', { type: 'button', class: 'dugme ince', onclick: () => fotoBaslat(durum.ekran) }, t('foto_ekle'))),
       fotoda ? cizim(fotoCiz(durum.foto, durum.plan.parcalar, parcaKutusu, { ...c, yakin: durum.yakin, bitenler: durum.bitenler }), 'kart-resim foto')
-        : cizim(kartCiz(durum.kart, durum.plan.parcalar, { ...c, yuz, yakin: durum.yakin, bitenler: durum.bitenler }), 'kart-resim'),
+        : cizim(kartCiz(durum.kart, durum.plan.parcalar, { teller: yuz === 'alt' ? cekilenTeller() : [], ...c, yuz, yakin: durum.yakin, bitenler: durum.bitenler }), 'kart-resim'),
       ...(yuz === 'alt' && altNot ? [el('p', { class: 'ince' }, t('alt_yuz_not'))] : []));
   };
   yenile();
@@ -18304,10 +18575,34 @@ function fotoEkraniCiz() {
     el('div', { class: 'dugmeler' }, sh.ciftler.length ? el('button', { type: 'button', class: 'dugme', onclick: () => { sh.ciftler.pop(); ciz(); } }, t('foto_geri_al')) : null, el('button', { type: 'button', class: 'dugme', onclick: () => { durum.sihirbaz = null; donus(); } }, t('vazgec'))));
 }
 
+/** Plakette parçanın bacaklarının gireceği delikler: az bacaklıda hepsi, çok bacaklıda ilk ve son. */
+function delikSatirlari(p) {
+  if (!plaketMi()) return [];
+  return (p.uclar.length <= 3 ? p.uclar : [p.uclar[0], p.uclar.at(-1)]).map((u) => el('p', {}, el('strong', {}, `${t('uc_no', { no: u.no })}: `), delikAdi(u)));
+}
+function telAdimiCiz(w, geri) {
+  const anahtar = telAnahtari(w), ilerle = (kume, oteki) => { kume.add(anahtar); oteki.delete(anahtar); git(durum.adimNo + 1); };
+  const cm = String(w.kesim).replace('.', dil() === 'en' ? '.' : ',');
+  const maddeler = w.komsu ? [t('tel_komsu'), t('tel_bak')] : [t('tel_kes', { cm }), t('tel_ilk', { uc: ucAdi(w.a) }), t('tel_ikinci', { uc: ucAdi(w.b) }), t('tel_bak')];
+  return el('section', { class: 'bolum' }, el('p', { class: 'adim-no' }, t('tel_no', { n: w.no, t: durum.plan.teller.length })), el('h2', {}, `${t('tel_adim', { n: w.no })} · ${sadeAd(w.hat)}`),
+    el('p', { class: 'buyuk-yazi' }, t('tel_uclar', { a: ucAdi(w.a), b: ucAdi(w.b) })),
+    kartGorunumu({ cifteYuz: true, yuz: () => (durum.gorunum === 'lehim' ? 'alt' : 'ust'), cizim: () => ({ teller: [...cekilenTeller().filter((x) => x !== w), { ...w, sirada: true }], noktalar: [w.a, w.b].map((u) => ({ x: u.x, y: u.y, etiket: `${u.ref}·${u.no}` })), baslik: '' }) }),
+    el('h3', {}, t('yapilacak')), el('ol', { class: 'madde' }, maddeler.map((m) => el('li', {}, m))),
+    el('div', { class: 'dugmeler' }, geri, el('button', { type: 'button', class: 'dugme ana', onclick: () => ilerle(durum.bitenler, durum.gecilenler) }, t('tel_sonraki')),
+      el('button', { type: 'button', class: 'dugme ince', onclick: () => ilerle(durum.gecilenler, durum.bitenler) }, t('tel_atla'))));
+}
 function adimCiz() {
   const a = adim(), toplam = durum.plan.sayilar.parca;
   const ust = el('div', { class: 'adim-ust' }, ilerleme(), adimListesi());
   const geri = el('button', { type: 'button', class: 'dugme', onclick: () => (durum.adimNo === 0 ? ekranaGec('hazirlik') : git(durum.adimNo - 1)) }, t('geri'));
+  if (a.tur === 'asama' && a.asama >= 5) {
+    const maddeler = a.asama === 5 ? ['plaket_kes', 'plaket_isaret', 'plaket_bakir', 'plaket_numara'] : ['tel_cins', 'tel_soy', 'tel_yalitkan', 'tel_yuz'];
+    return [ust, el('section', { class: 'bolum' }, el('h2', {}, t(`asama_${a.asama}`)), el('ol', { class: 'madde' }, maddeler.map((m) => el('li', {}, t(m, { s: durum.kart.plaket.sutun, r: durum.kart.plaket.satir })))),
+      a.asama === 5 ? el('p', {}, t('asama_neden_delikli')) : null, el('p', { class: 'ince' }, t(a.asama === 5 ? 'asama_kaynak' : 'tel_kaynak')),
+      cizim(kartCiz(durum.kart, durum.plan.parcalar, a.asama === 5 ? { yuz: 'ust' } : { yuz: 'alt', bitenler: durum.bitenler, teller: durum.plan.teller }), 'kart-resim'),
+      el('div', { class: 'dugmeler' }, geri, el('button', { type: 'button', class: 'dugme ana', onclick: () => git(durum.adimNo + 1) }, t('asama_basla'))))];
+  }
+  if (a.tur === 'tel') return [ust, telAdimiCiz(a.tel, geri)];
   if (a.tur === 'asama') {
     return [ust, el('section', { class: 'bolum' }, el('h2', {}, t(`asama_${a.asama}`)), el('p', { class: 'buyuk-yazi' }, t(a.asama <= 2 ? 'asama_neden_yuzey' : 'asama_neden_delikli')), el('p', { class: 'ince' }, t('asama_kaynak')),
       el('div', { class: 'dugmeler' }, geri, el('button', { type: 'button', class: 'dugme ana', onclick: () => git(durum.adimNo + 1) }, t('asama_basla'))))];
@@ -18320,11 +18615,11 @@ function adimCiz() {
       el('p', { class: 'adim-no' }, t('adim_no', { n: a.sira, t: toplam })),
       el('h2', {}, `${sinifAdi(p)}${b.yazi ? ` ${b.yazi}` : ''}`),
       el('div', { class: 'adim-izgara' },
-        el('div', { class: 'parca-kutu' }, cizim(parcaResmi(p, b), 'resim buyuk'), el('p', {}, el('strong', {}, `${t('karttaki_adi')}: `), el('span', { class: 'kod buyuk' }, p.ref)), b.yazi ? el('p', {}, el('strong', {}, `${t('degeri')}: `), b.yazi) : null, ...isaretSatirlari(p, b)),
+        el('div', { class: 'parca-kutu' }, cizim(parcaResmi(p, b), 'resim buyuk'), el('p', {}, el('strong', {}, `${tk('karttaki_adi')}: `), el('span', { class: 'kod buyuk' }, p.ref)), b.yazi ? el('p', {}, el('strong', {}, `${t('degeri')}: `), b.yazi) : null, ...delikSatirlari(p), ...isaretSatirlari(p, b)),
         kartGorunumu({ cifteYuz: p.montaj === 'delikli', yuz: () => (p.montaj === 'delikli' && durum.gorunum === 'lehim' ? lehimYuzu : p.yuz), cizim: () => ({ aktif: p.ref, isaretliUc: p.kutup.tur === 'yok' ? null : p.kutup.uc, isaretSimgesi: isaretSimgesi(p), baslik: `${p.ref}` }) })),
       p.zorluk === 'zor' ? el('p', { class: 'kutu uyari' }, t('zor_uyari')) : null,
       p.zorluk === 'havyayla_olmaz' ? el('p', { class: 'kutu hata' }, t('olmaz_uyari')) : null,
-      yon ? el('div', { class: 'kutu hata yon' }, el('p', { class: 'kutu-baslik' }, t('yon_baslik')), el('p', {}, yon), p.kareUc ? el('p', {}, t('yon_kare')) : null, !p.kutup.kesin && p.kutup.tur === 'isaretli' ? el('p', { class: 'ince' }, t('yon_kesin_degil')) : null,
+      yon ? el('div', { class: 'kutu hata yon' }, el('p', { class: 'kutu-baslik' }, t('yon_baslik')), el('p', {}, yon), p.kareUc ? el('p', {}, t('yon_kare')) : null, !p.kutup.kesin && p.kutup.tur === 'isaretli' ? el('p', { class: 'ince' }, tk('yon_kesin_degil')) : null,
         el('label', { class: 'onay' }, el('input', { type: 'checkbox', id: 'yon-onay', checked: durum.yonOnay.has(p.ref), onchange: (e) => { if (e.target.checked) durum.yonOnay.add(p.ref); else durum.yonOnay.delete(p.ref); sonraki.disabled = !e.target.checked; kaydet(); } }), el('span', {}, t('yon_onay'))))
         : el('p', { class: 'ince' }, t('yon_yok')),
       ...(sinamaMetni(p, b) ? [el('details', { class: 'sinama' }, el('summary', {}, t('sina_baslik')), ...sinamaMetni(p, b).map((m) => el('p', {}, m)), el('p', { class: 'ince' }, t('sina_kural')))] : []),
@@ -18346,7 +18641,7 @@ function adimCiz() {
       durumYazi.textContent = eksik ? t('olcum_eksik') : kalan ? t('olcum_kalan', { n: kalan }) : '';
     };
     const kartlar = a.olcumler.map((o, i) => {
-      const anahtar = olcumAnahtari(no, i), oneri = el('p', { class: 'kutu uyari', hidden: durum.olcum[anahtar] !== 'tutmadi' }, t(gerilim ? 'gerilim_tutmadi' : enerji ? 'enerji_kisa' : 'olcum_tutmadi'));
+      const anahtar = olcumAnahtari(no, i), oneri = el('p', { class: 'kutu uyari', hidden: durum.olcum[anahtar] !== 'tutmadi' }, t(gerilim ? 'gerilim_tutmadi' : enerji ? 'enerji_kisa' : plaketMi() ? 'olcum_tutmadi_plaket' : 'olcum_tutmadi'));
       const u1 = gerilim ? o.kirmizi : o.a, u2 = gerilim ? o.siyah : o.b;
       const sec = (v) => { durum.olcum[anahtar] = v; oneri.hidden = v !== 'tutmadi'; for (const d of dugmeler.children) d.setAttribute('aria-pressed', String(d.dataset.v === v)); kaydet(); guncelle(); };
       const dugmeler = el('div', { class: 'dugmeler' }, ...[[iyi, 'tuttu'], [kotu, 'tutmadi']].map(([ad, v]) => el('button', { type: 'button', class: 'dugme', 'data-v': v, 'aria-pressed': String(durum.olcum[anahtar] === v), onclick: () => sec(v) }, t(ad))));
@@ -18370,7 +18665,7 @@ function adimCiz() {
   }
   // bitiş
   const gecilen = [...durum.gecilenler], tutmayan = Object.values(durum.olcum).filter((v) => v === 'tutmadi').length;
-  const yapilmayan = durum.plan.parcalar.filter((p) => !durum.bitenler.has(p.ref)).map((p) => p.ref);
+  const yapilmayan = durum.plan.adimlar.filter((x) => isAnahtari(x) && !durum.bitenler.has(isAnahtari(x))).map((x) => (x.tur === 'tel' ? t('tel_adim', { n: x.tel.no }) : x.parca.ref));
   const temiz = !yapilmayan.length && !tutmayan;
   const kayit = kayitMetni(), alan = el('textarea', { class: 'kayit', readonly: true, rows: '10', 'aria-label': t('kayit_baslik') }, kayit), sonuc = el('span', { role: 'status', class: 'ince' });
   return [ust, el('section', { class: 'bolum' }, el('h2', {}, t('bitis_baslik')),
@@ -18382,6 +18677,7 @@ function kayitMetni() {
   const s = [t('ad'), `${t('kayit_kart')}: ${durum.kartAdi}`, `${t('kayit_tarih')}: ${new Date().toLocaleDateString(dil() === 'tr' ? 'tr-TR' : dil() === 'ar' ? 'ar' : 'en-GB')}`, ''];
   durum.plan.adimlar.forEach((a, no) => {
     if (a.tur === 'parca') s.push(`${t('kayit_parca')} ${a.sira}: ${a.parca.ref} ${a.parca.deger ?? ''} — ${durum.bitenler.has(a.parca.ref) ? t('bitti_isareti') : t('kayit_yapilmadi')}`);
+    else if (a.tur === 'tel') s.push(`${t('tel_adim', { n: a.tel.no })}: ${a.tel.a.ref}·${a.tel.a.no} – ${a.tel.b.ref}·${a.tel.b.no} (${sadeAd(a.tel.hat)}) — ${durum.bitenler.has(telAnahtari(a.tel)) ? t('bitti_isareti') : t('kayit_yapilmadi')}`);
     else if (a.tur === 'olcum' || a.tur === 'enerji' || a.tur === 'gerilim') a.olcumler.forEach((o, i) => { const v = durum.olcum[olcumAnahtari(no, i)], u1 = o.a ?? o.kirmizi, u2 = o.b ?? o.siyah; s.push(`${t('kayit_olcum')}: ${u1.ref}·${u1.no} – ${u2.ref}·${u2.no} (${sadeAd(o.hat)}${a.tur === 'gerilim' ? ', V' : ''}) — ${v === 'tuttu' ? t('kayit_tuttu') : v === 'tutmadi' ? t('kayit_tutmadi') : t('kayit_yapilmadi')}`); });
   });
   return s.join('\n');
@@ -18398,9 +18694,7 @@ async function kartiAc(dosyalar, { kok, kaynak, ad, ornek = false, notlar = [] }
     if (!plan.parcalar.length) { ileti(t('parca_yok')); return false; }
     Object.assign(durum, { sonuc, kart: sonuc.kart, plan, ornekMi: ornek, notlar, onay: false, adimNo: 0, bitenler: new Set(), gecilenler: new Set(), olcum: {}, yonOnay: new Set(), gorunum: 'takma', foto: null, fotoGoster: false, sihirbaz: null });
     durum.kartAdi = ornek ? t('ornek_adi') : (ad || sonuc.ozet.ad || String(sonuc.ozet.kart ?? '').replace(/^.*\//, '').replace(/\.kicad_pcb$/i, ''));
-    durum.kimlik = kartKimligi(plan.parcalar);
-    durum.kayitli = depoOku(kayitAnahtari());
-    if (durum.kayitli?.tel) durum.tel = durum.kayitli.tel;
+    durum.asil = { kart: sonuc.kart, plan }; planiSec();
     ileti('');
     ekranaGec('denetim');
     return true;
