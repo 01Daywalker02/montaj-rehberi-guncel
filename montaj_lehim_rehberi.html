@@ -59,7 +59,7 @@ main{max-width:1080px} .bolum{display:grid;gap:12px;margin-bottom:26px;justify-i
 .adim-no{font-weight:750;color:var(--vurgu);font-size:15px;letter-spacing:.02em}
 .adim-izgara{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:18px;width:100%;align-items:start} @media (max-width:680px){.adim-izgara{grid-template-columns:1fr}}
 .parca-kutu{display:grid;gap:8px} .kart-kutu{display:grid;gap:8px;min-width:0;width:100%} .gorunum-dugmeleri{display:flex;flex-wrap:wrap;gap:6px}
-.kart-resim{display:block;background:#12261b;border:1px solid var(--cizgi);border-radius:4px;padding:6px} .kart-resim svg{display:block;width:100%;height:auto;max-height:62vh}
+.kart-resim{display:block;background:#12261b;border:1px solid var(--cizgi);border-radius:4px;padding:6px} .kart-resim svg{display:block;width:min(100%,calc(62vh * var(--oran,9)));height:auto;max-height:62vh;margin-inline:auto}
 .k-govde-zemin{fill:#1f5f3a} .k-kenar{fill:none;stroke:#0b2a18;stroke-width:.35;stroke-linecap:round} rect.k-kenar{fill:#1f5f3a}
 .k-parca{fill:#ffffff14;stroke:#ffffff55;stroke-width:.15} .k-parca.k-bitti{fill:#7fe0a655;stroke:#b9f5cf}
 .k-uc{fill:#c9ced6} .k-uc-bitti{fill:#e6e9ec} .k-delik{fill:#12261b}
@@ -18126,7 +18126,7 @@ function kartCiz(kart, parcalar, s = {}) {
   const numaraBoyu = olcek * 4, serit = pl ? numaraBoyu * 1.7 : 0, ic = g;
   if (pl) { g = { x: g.x - serit, y: g.y - serit, w: g.w + serit, h: g.h + serit }; olcek = Math.max(g.w, g.h) / 100; }
   const c = [];
-  c.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s2(g.x)} ${s2(g.y)} ${s2(g.w)} ${s2(g.h)}" class="kart-cizim" role="img" aria-label="${kacir(s.baslik ?? '')}">`);
+  c.push(`<svg xmlns="http://www.w3.org/2000/svg" style="--oran:${s2(g.w / g.h)}" viewBox="${s2(g.x)} ${s2(g.y)} ${s2(g.w)} ${s2(g.h)}" class="kart-cizim" role="img" aria-label="${kacir(s.baslik ?? '')}">`);
   // Kart gövdesi
   if (kart.kenar.length) {
     c.push(`<rect x="${s2(sn.x1)}" y="${s2(sn.y1)}" width="${s2(sn.x2 - sn.x1)}" height="${s2(sn.y2 - sn.y1)}" class="k-govde-zemin"/>`);
@@ -18582,7 +18582,7 @@ const { kitapliktaBul, ucAnlami } = __m["rehber/kitaplik_bilgi.mjs"];
 const { BOLUMLER, bilgiAc, parcaBilgisi, bilgiAra, veriUcAnlami } = __m["rehber/kutuphane.mjs"];
 const { dayanakUclari, donusumBul, enBuyukSapma, fotoCiz } = __m["rehber/foto.mjs"];
 
-const SURUM = '1.8.1';
+const SURUM = '1.8.2';
 const EN_COK_GERILIM = 30;   // V; ölçü aletleri bu değerden başlayarak tehlike uyarısı verir (Fluke kılavuzu)
 const $ = (id) => document.getElementById(id);
 function el(ad, ozellik = {}, ...cocuklar) {
